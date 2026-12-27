@@ -492,6 +492,17 @@ h2 {
   border-radius: 12px;
   padding: 10px 20px;
 }
+.tools button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+.examples p code {
+  font: 15px ui-monospace, "SF Mono", monospace;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #17171c;
+  color: #e4e4ea;
+}
 .tools [aria-pressed="true"] {
   color: white;
   background: #323236;
@@ -1209,47 +1220,112 @@ dialog pre:not([hidden]) ~ a {
   background: #27272e;
   color: #fff;
 }
+.ms-kbd-hint {
+  font: 600 1.05cqw Inter, sans-serif;
+  padding: 0.25cqw 0.65cqw;
+  border-radius: 0.5cqw;
+  background: #18181d;
+  border: 1px solid #292932;
+  color: #9e9ea8;
+}
+.ms-fsrs-pill {
+  font-size: 1.1cqw;
+  padding: 0.3cqw 0.85cqw;
+  border-radius: 99px;
+  background: #16161b;
+  border: 1px solid #26262f;
+  color: #b4b4be;
+}
+.ms-slides-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
 .ms-slides-track {
-  padding: 1.6cqw;
+  padding: 1.4cqw;
   display: flex;
   flex-direction: column;
-  gap: 1.4cqw;
-  transition: transform 0.75s var(--out);
+  gap: 1.3cqw;
+  transition: transform 0.78s var(--out);
 }
 .mini-stage[data-step="2"] .ms-slides-track {
-  transform: translateY(-20cqw);
+  transform: translateY(-23cqw);
 }
 .ms-slide-card {
   background: #ffffff;
   color: #162235;
   border-radius: 0.9cqw;
-  padding: 2.6cqw 2.4cqw 1.6cqw;
-  min-height: 24cqw;
+  padding: 2cqw 2.1cqw 1.4cqw;
+  min-height: 22cqw;
   display: flex;
   flex-direction: column;
+  border-left: 3px solid transparent;
+  transition: border-color 0.4s ease;
+}
+.mini-stage[data-step="2"] .ms-slide-card-3 {
+  border-left-color: #3b7bff;
+}
+.ms-sc-kicker {
+  font-size: 0.95cqw;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  margin-bottom: 0.35cqw;
 }
 .ms-sc-title {
-  font-size: 2.3cqw;
+  font-size: 2.1cqw;
   font-weight: 700;
   color: #1e3a6e;
   letter-spacing: -0.03em;
 }
+.ms-sc-wave {
+  width: 100%;
+  height: auto;
+  margin: 1.2cqw 0 0.6cqw;
+  display: block;
+}
+.ms-sc-formula {
+  margin: 1.4cqw 0 0.8cqw;
+  padding: 0.9cqw 1.2cqw;
+  border-radius: 0.65cqw;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font: italic 2.1cqw Georgia, serif;
+  text-align: center;
+}
 .ms-sc-sub {
-  margin-top: 0.8cqw;
-  font-size: 1.4cqw;
+  margin-top: 0.5cqw;
+  font-size: 1.28cqw;
+  line-height: 1.45;
   color: #3a4659;
 }
 .ms-slide-card ul {
-  margin: 1.4cqw 0 0;
-  padding-left: 2cqw;
-  font-size: 1.35cqw;
-  line-height: 1.7;
+  margin: 1.2cqw 0 0;
+  padding-left: 1.8cqw;
+  font-size: 1.28cqw;
+  line-height: 1.65;
   color: #222b3a;
 }
 .ms-sc-foot {
   margin-top: auto;
+  padding-top: 0.8cqw;
   font-size: 1cqw;
   color: #7c8799;
+}
+.ms-pdf-pill {
+  position: absolute;
+  bottom: 1.1cqw;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.45cqw 1.1cqw;
+  border-radius: 99px;
+  background: #141418eb;
+  border: 1px solid #2b2b34;
+  color: #c4c4ce;
+  font-size: 1.05cqw;
+  white-space: nowrap;
+  box-shadow: 0 0.6cqw 1.8cqw #0009;
 }
 
 /* Shared Sidebar Shell for Tabs 1, 2, 3 */
@@ -1390,7 +1466,7 @@ dialog pre:not([hidden]) ~ a {
 .mini-stage[data-revealed="yes"] .ms-fc-rates {
   display: grid;
 }
-.ms-fc-rates span {
+.ms-fc-rates button {
   padding: 1.1cqw 0.8cqw;
   border-radius: 1.1cqw;
   background: #17171b;
@@ -1400,7 +1476,7 @@ dialog pre:not([hidden]) ~ a {
   align-items: center;
   gap: 0.2cqw;
   font-size: 1.45cqw;
-  transition: transform 0.15s;
+  transition: transform 0.15s, background 0.16s;
 }
 .ms-fc-rates strong {
   color: #f4f4f6;
@@ -1410,15 +1486,15 @@ dialog pre:not([hidden]) ~ a {
   font-size: 1.18cqw;
   color: #8f8f99;
 }
-.ms-fc-rates span.good {
+.ms-fc-rates button.good {
   background: #f2f2f4;
   border-color: #f2f2f4;
 }
-.ms-fc-rates span.good strong,
-.ms-fc-rates span.good em {
+.ms-fc-rates button.good strong,
+.ms-fc-rates button.good em {
   color: #09090b;
 }
-.mini-stage[data-press="good"] .ms-fc-rates span.good {
+.mini-stage[data-press="good"] .ms-fc-rates button.good {
   transform: scale(0.93);
 }
 .ms-fc-left {
@@ -1481,8 +1557,19 @@ dialog pre:not([hidden]) ~ a {
   color: #ffffff;
   margin: 0.4cqw 0;
 }
+.ms-c-links {
+  display: flex;
+  gap: 0.8cqw;
+  flex-wrap: wrap;
+}
 .ms-c-links span {
-  color: #6ea4ff;
+  padding: 0.45cqw 0.95cqw;
+  border-radius: 99px;
+  background: #141926;
+  border: 1px solid #26395e;
+  color: #8bb6ff;
+  font-size: 1.2cqw;
+  font-weight: 550;
 }
 .mini-stage[data-step="1"] .ms-c-user,
 .mini-stage[data-step="2"] .ms-c-user,
@@ -1608,11 +1695,14 @@ dialog pre:not([hidden]) ~ a {
   color: #8c8c96;
 }
 .ms-todo-row {
+  width: 100%;
+  justify-content: flex-start;
   display: flex;
   align-items: center;
   gap: 1.2cqw;
   font-size: 1.45cqw;
   color: #f4f4f6;
+  padding: 0.4cqw 0;
 }
 .ms-todo-row em {
   margin-left: auto;

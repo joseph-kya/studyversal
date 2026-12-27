@@ -252,6 +252,7 @@ function pdfWalkthrough() {
   let currentT = motion.matches ? duration : 0;
   let targetT = currentT;
   let autoPlay = false;
+  let manualLock = false;
   let inView = false;
   let last = performance.now();
 
@@ -405,9 +406,10 @@ function pdfWalkthrough() {
       currentT = targetT;
       if (targetT >= duration) {
         autoPlay = false;
+        manualLock = true;
         updateToggleIcon();
       }
-    } else if (!narrow.matches) {
+    } else if (!narrow.matches && !manualLock) {
       targetT = scrollTime();
       currentT += (targetT - currentT) * 0.14;
       if (Math.abs(targetT - currentT) < 0.004) currentT = targetT;
@@ -421,8 +423,10 @@ function pdfWalkthrough() {
     if (currentT >= duration - 0.05) {
       currentT = targetT = 0;
       autoPlay = true;
+      manualLock = true;
     } else {
       autoPlay = !autoPlay;
+      manualLock = true;
     }
     updateToggleIcon();
   };
@@ -431,6 +435,7 @@ function pdfWalkthrough() {
     btn.onclick = () => {
       currentT = targetT = ranges[i][0] + 0.02;
       autoPlay = true;
+      manualLock = true;
       updateToggleIcon();
     };
   });
@@ -440,6 +445,7 @@ function pdfWalkthrough() {
     () => {
       if (autoPlay && !narrow.matches) {
         autoPlay = false;
+        manualLock = true;
         updateToggleIcon();
       }
     },
@@ -449,6 +455,10 @@ function pdfWalkthrough() {
   new IntersectionObserver(
     ([entry]) => {
       inView = entry.isIntersecting;
+      if (!inView && !autoPlay) {
+        // Release manualLock only when user scrolls back above the section so re-entering scrubs fresh
+        if (track.getBoundingClientRect().top > 0) manualLock = false;
+      }
       if (inView && narrow.matches && currentT === 0 && !motion.matches) {
         autoPlay = true;
         updateToggleIcon();
@@ -512,9 +522,16 @@ function workflowAnimations() {
     }
 
     if (kind === "notes") {
-      at(700, () => (stage.dataset.step = "1"));
-      at(2600, () => (stage.dataset.step = "2"));
-      at(6200, () => runActive());
+      const slideNum = document.querySelector("#ms-slide-num");
+      if (slideNum) slideNum.textContent = "1 of 3";
+      at(550, () => {
+        stage.dataset.step = "1";
+      });
+      at(2200, () => {
+        stage.dataset.step = "2";
+        if (slideNum) slideNum.textContent = "3 of 3";
+      });
+      at(6400, () => runActive());
     } else if (kind === "cards") {
       fcQ.innerHTML = "What does the minus sign in <em>F = −kx</em> mean?";
       fcA.innerHTML =
@@ -560,6 +577,47 @@ function workflowAnimations() {
     });
   });
 
+  // Direct interactivity for Flashcards & Today tabs
+  const fcShowBtn = document.querySelector("#ms-fc-show");
+  const fcRates = document.querySelector("#ms-fc-rates");
+  if (fcShowBtn && fcRates) {
+    fcShowBtn.onclick = () => {
+      clearTimers();
+      stages[1].dataset.revealed = "yes";
+    };
+    fcRates.querySelectorAll("button").forEach((b) => {
+      b.onclick = () => {
+        clearTimers();
+        const isSecond = stages[1].dataset.step === "2";
+        delete stages[1].dataset.revealed;
+        stages[1].dataset.step = isSecond ? "1" : "2";
+        fcQ.innerHTML = isSecond
+          ? "What does the minus sign in <em>F = −kx</em> mean?"
+          : "What is the period of a mass on a spring?";
+        fcA.innerHTML = isSecond
+          ? "The force points <strong>back to equilibrium</strong>, against the displacement."
+          : "<em>T = 2π√(m/k)</em> — it depends on mass and spring stiffness.";
+        fcLeft.textContent = isSecond ? "2 left" : "1 left";
+      };
+    });
+  }
+  section.querySelectorAll(".ms-todo-row").forEach((row) => {
+    row.onclick = () => {
+      clearTimers();
+      const s = stages[3];
+      const cur = Number(s.dataset.step || 0);
+      const next = cur >= 2 ? 0 : cur + 1;
+      if (next === 0) delete s.dataset.step;
+      else s.dataset.step = String(next);
+      todoTime.textContent =
+        next === 0
+          ? "1 h 40, 1 h 42 with cards"
+          : next === 1
+            ? "1 h 00, 1 h 02 with cards"
+            : "All done · 2 min cards";
+    };
+  });
+
   new IntersectionObserver(
     ([entry]) => {
       sectionVisible = entry.intersectionRatio >= 0.3;
@@ -594,6 +652,7 @@ function ipadLiveSync() {
   let currentP = motion.matches ? 1 : 0;
   let targetP = currentP;
   let autoPlay = false;
+  let manualLock = false;
   let inView = false;
   let last = performance.now();
 
@@ -647,9 +706,10 @@ function ipadLiveSync() {
       currentP = targetP;
       if (targetP >= 1) {
         autoPlay = false;
+        manualLock = true;
         updateIcons();
       }
-    } else if (!narrow.matches) {
+    } else if (!narrow.matches && !manualLock) {
       targetP = scrollP();
       currentP += (targetP - currentP) * 0.14;
       if (Math.abs(targetP - currentP) < 0.0005) currentP = targetP;
@@ -663,8 +723,10 @@ function ipadLiveSync() {
     if (currentP >= 0.995) {
       currentP = targetP = 0;
       autoPlay = true;
+      manualLock = true;
     } else {
       autoPlay = !autoPlay;
+      manualLock = true;
     }
     updateIcons();
   };
@@ -674,6 +736,7 @@ function ipadLiveSync() {
     () => {
       if (autoPlay && !narrow.matches) {
         autoPlay = false;
+        manualLock = true;
         updateIcons();
       }
     },
@@ -683,6 +746,9 @@ function ipadLiveSync() {
   new IntersectionObserver(
     ([entry]) => {
       inView = entry.isIntersecting;
+      if (!inView && !autoPlay && track.getBoundingClientRect().top > 0) {
+        manualLock = false;
+      }
       if (inView && narrow.matches && currentP === 0 && !motion.matches) {
         autoPlay = true;
         updateIcons();
@@ -804,6 +870,7 @@ function dunkMergeDemo() {
   let currentP = motion.matches ? 1 : 0;
   let targetP = motion.matches ? 1 : 0;
   let autoPlay = false;
+  let manualLock = false;
   let lastTime = performance.now();
   let lastStage = -1;
   let inView = false;
@@ -972,9 +1039,10 @@ function dunkMergeDemo() {
       currentP = targetP;
       if (targetP >= 1) {
         autoPlay = false;
+        manualLock = true;
         updateIcons();
       }
-    } else if (!mobile.matches) {
+    } else if (!mobile.matches && !manualLock) {
       targetP = scrollProgress();
       // Silky Apple-style inertia damping
       currentP += (targetP - currentP) * 0.14;
@@ -992,18 +1060,21 @@ function dunkMergeDemo() {
     if (currentP >= 0.995) {
       currentP = targetP = 0;
       autoPlay = true;
+      manualLock = true;
     } else {
       autoPlay = !autoPlay;
+      manualLock = true;
     }
     updateIcons();
   };
 
-  // Manual scroll cancels autoPlay so scrolling always feels immediately responsive
+  // Manual scroll pauses autoPlay without snapping back
   addEventListener(
     "wheel",
     () => {
       if (autoPlay && !mobile.matches) {
         autoPlay = false;
+        manualLock = true;
         updateIcons();
       }
     },
@@ -1013,6 +1084,9 @@ function dunkMergeDemo() {
   new IntersectionObserver(
     ([entry]) => {
       inView = entry.isIntersecting;
+      if (!inView && !autoPlay && track.getBoundingClientRect().top > 0) {
+        manualLock = false;
+      }
       if (inView && mobile.matches && currentP === 0 && !motion.matches) {
         autoPlay = true;
         updateIcons();
