@@ -2460,13 +2460,15 @@ dialog pre:not([hidden]) ~ a {
 
 @media (max-width: 960px) {
   .ipad-track {
-    height: 210vh;
+    height: auto;
   }
   .ipad-sticky {
-    top: 68px;
-    height: calc(100svh - 68px);
-    min-height: 580px;
-    padding: 18px 0;
+    position: relative;
+    top: 0;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding: 72px 0;
   }
   .ipad-stage {
     grid-template-columns: 1fr;
@@ -2729,9 +2731,12 @@ dialog pre:not([hidden]) ~ a {
     height: 360px;
   }
   .fin-item {
-    font-size: 18px;
-    padding: 9px 16px;
-    gap: 10px;
+    font-size: clamp(13.5px, 3.9vw, 17px);
+    padding: 8px 14px;
+    gap: 8px;
+    max-width: calc(100vw - 24px);
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .fin-logo-stage,
   .fin-logo-wrap {
@@ -2844,13 +2849,16 @@ dialog pre:not([hidden]) ~ a {
     gap: 28px;
     min-height: 0;
   }
-  .examples article > div {
+  .examples article > div:first-child {
     max-width: 540px;
     margin: auto;
     text-align: center;
   }
-  .examples p {
+  .examples article > div:first-child p {
     font-size: 16px;
+  }
+  .examples .mini-stage {
+    text-align: left;
   }
   .capture span {
     width: 32px;
@@ -3988,7 +3996,7 @@ dialog pre:not([hidden]) ~ a {
   .lesson {
     top: 68px;
     height: calc(100svh - 68px);
-    min-height: 540px;
+    min-height: 0;
     grid-template-columns: 1fr;
     gap: 18px;
     padding: 18px 0;

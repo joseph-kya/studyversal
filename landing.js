@@ -650,8 +650,12 @@ function ipadLiveSync() {
   function scrollP() {
     const rect = track.getBoundingClientRect();
     const scrollable = track.offsetHeight - window.innerHeight;
-    if (scrollable <= 0) return 0;
-    return clamp(-rect.top / scrollable);
+    if (scrollable > 120) {
+      return clamp(-rect.top / scrollable);
+    }
+    const startY = window.innerHeight * 0.78;
+    const endY = -rect.height * 0.35;
+    return clamp((startY - rect.top) / (startY - endY));
   }
 
   function render(p) {
@@ -1104,8 +1108,12 @@ function finaleWheelDemo() {
   function scrollP() {
     const rect = track.getBoundingClientRect();
     const scrollable = track.offsetHeight - window.innerHeight;
-    if (scrollable <= 0) return 0;
-    return clamp(-rect.top / scrollable);
+    if (scrollable > 120) {
+      return clamp(-rect.top / scrollable);
+    }
+    const startY = window.innerHeight * 0.78;
+    const endY = -rect.height * 0.35;
+    return clamp((startY - rect.top) / (startY - endY));
   }
 
   function render(p) {
