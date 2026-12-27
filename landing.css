@@ -2502,58 +2502,178 @@ dialog pre:not([hidden]) ~ a {
   }
 }
 
-/* ================= "AND MUCH MORE" FINALE SECTION ================= */
-.more-boom {
+/* ================= 3D FEATURE SCROLL WHEEL -> EXPLOSION -> COMPRESS -> DOWNLOAD ================= */
+.finale-section {
   border-top: 1px solid #222;
-  padding: 108px 0 84px;
-  text-align: center;
 }
-.more-boom h2 {
-  font-size: clamp(42px, 5vw, 74px);
-  text-wrap: balance;
+.finale-track {
+  position: relative;
+  height: 290vh;
 }
-.more-boom h2 em {
-  font-style: normal;
-  color: #3b7bff;
-}
-.more-boom p {
-  max-width: 36em;
-  margin: 22px auto 0;
-  font-size: clamp(17px, 1.35vw, 20px);
-  text-wrap: balance;
-}
-.boom-pills {
-  max-width: 820px;
-  margin: 40px auto 0;
+.finale-sticky {
+  position: sticky;
+  top: 80px;
+  height: calc(100svh - 80px);
+  min-height: 620px;
+  max-height: 900px;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  gap: 10px;
+  padding: 24px 0;
+  text-align: center;
+  overflow: clip;
 }
-.boom-pills span {
-  padding: 9px 16px;
+.fin-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  will-change: opacity, transform;
+}
+.fin-head .kicker-tag {
+  margin-bottom: 0;
+}
+.fin-counter {
+  font: 600 13px ui-monospace, "SF Mono", monospace;
+  color: #3b7bff;
+  letter-spacing: 0.04em;
+}
+
+.fin-arena {
+  position: relative;
+  width: min(100%, 1040px);
+  height: clamp(360px, 54vh, 480px);
+  display: grid;
+  place-items: center;
+  perspective: 1100px;
+}
+
+/* Focus slot rails framing the active item on the 3D drum */
+.fin-rails {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(86%, 560px);
+  height: 76px;
+  transform: translate(-50%, -50%);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+/* Dual shockwave rings on implosion */
+.fin-shock {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 110px;
+  height: 110px;
+  margin: -55px 0 0 -55px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.fin-shock.r2 {
+  border-color: rgba(59, 123, 255, 0.65);
+}
+
+/* 3D Drum + Explosion Items */
+.fin-wheel {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.fin-item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 24px;
   border-radius: 99px;
-  background: #101014;
+  background: #0d0d10;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  font-size: 14px;
-  color: #d8d8e0;
-  transition:
-    transform 0.2s var(--out),
-    border-color 0.2s,
-    color 0.2s;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  font-size: clamp(20px, 2.5vw, 34px);
+  font-weight: 620;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  color: #fafafa;
+  will-change: transform, opacity;
 }
-@media (hover: hover) {
-  .boom-pills span:hover {
-    transform: translateY(-2px);
-    border-color: rgba(255, 255, 255, 0.3);
-    color: #ffffff;
-  }
+.fin-item b {
+  font: 600 13px ui-monospace, "SF Mono", monospace;
+  color: #3b7bff;
+  letter-spacing: 0.04em;
+}
+
+/* Final Logo + Download CTA */
+.fin-cta {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.fin-cta.ready {
+  pointer-events: auto;
+}
+.fin-logo {
+  width: 96px;
+  margin-bottom: 14px;
+}
+.fin-cta h2 {
+  font-size: clamp(44px, 5.2vw, 76px);
+}
+.fin-cta .actions {
+  margin-top: 30px;
+}
+.fin-cta .actions,
+.fin-cta small {
+  justify-content: center;
 }
 .end-sub {
   margin: 14px auto 0;
   font-size: clamp(17px, 1.35vw, 20px);
   color: var(--muted);
+}
+.fin-controls {
+  margin-top: 16px;
+}
+
+@media (max-width: 760px) {
+  .finale-track {
+    height: auto;
+  }
+  .finale-sticky {
+    position: relative;
+    top: 0;
+    height: auto;
+    min-height: 540px;
+    max-height: none;
+    padding: 64px 0 80px;
+  }
+  .fin-arena {
+    height: 360px;
+  }
+  .fin-item {
+    font-size: 18px;
+    padding: 9px 16px;
+    gap: 10px;
+  }
+  .fin-logo {
+    width: 76px;
+  }
 }
 
 /* ================= COHESIVE SCROLL REVEAL & REDUCED MOTION ================= */
@@ -2601,12 +2721,14 @@ dialog pre:not([hidden]) ~ a {
 @media (prefers-reduced-motion: reduce) {
   .dunk-track,
   .lesson-track,
-  .ipad-track {
+  .ipad-track,
+  .finale-track {
     height: auto !important;
   }
   .dunk-void,
   .lesson,
-  .ipad-sticky {
+  .ipad-sticky,
+  .finale-sticky {
     position: relative !important;
     top: 0 !important;
     height: auto !important;

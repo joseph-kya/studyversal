@@ -1100,3 +1100,232 @@ function dunkMergeDemo() {
   requestAnimationFrame(loop);
 }
 dunkMergeDemo();
+
+// 60fps Scroll-Driven 3D Feature Drum -> Radial Explosion -> Implosion -> Studyversal Logo + Download
+function finaleWheelDemo() {
+  const track = document.querySelector("#finale-track");
+  const root = document.querySelector("#finale-demo");
+  if (!track || !root) return;
+
+  const head = document.querySelector("#fin-head");
+  const counter = document.querySelector("#fin-counter");
+  const rails = document.querySelector("#fin-rails");
+  const r1 = document.querySelector("#fin-r1");
+  const r2 = document.querySelector("#fin-r2");
+  const cta = document.querySelector("#fin-cta");
+  const progFill = document.querySelector("#fin-prog-fill");
+  const hint = document.querySelector("#fin-hint");
+  const toggle = document.querySelector("#fin-toggle");
+  const icPlay = toggle.querySelector(".ic-play");
+  const icPause = toggle.querySelector(".ic-pause");
+  const icReplay = toggle.querySelector(".ic-replay");
+  const items = [...root.querySelectorAll(".fin-item")];
+  const mobile = matchMedia("(max-width: 760px)");
+
+  const count = items.length;
+  // Deterministic 360-degree golden-angle radial explosion vectors for each feature chip
+  const burst = items.map((_, i) => {
+    const angle = i * 2.39996 + 0.35;
+    const ring = 0.55 + ((i * 37) % 100) / 145;
+    return {
+      ex: Math.cos(angle) * 420 * ring,
+      ey: Math.sin(angle) * 200 * ring,
+      ez: ((i % 5) - 2) * 55,
+      er: ((i % 2 ? 1 : -1) * (8 + (i % 5) * 4)),
+    };
+  });
+
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const prog = (p, a, b) => clamp((p - a) / (b - a));
+  const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+  const easeIn = (x) => x * x * x;
+  const easeBack = (x) => {
+    const c1 = 1.70158;
+    const c3 = c1 + 1;
+    return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+  };
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  let currentP = motion.matches ? 1 : 0;
+  let targetP = currentP;
+  let autoPlay = false;
+  let manualLock = false;
+  let inView = false;
+  let last = performance.now();
+
+  function updateIcons() {
+    const ended = currentP >= 0.995;
+    icReplay.hidden = !ended;
+    icPause.hidden = ended || !autoPlay;
+    icPlay.hidden = ended || autoPlay;
+    toggle.setAttribute(
+      "aria-label",
+      ended
+        ? "Replay finale animation"
+        : autoPlay
+          ? "Pause finale animation"
+          : "Play finale animation",
+    );
+    hint.textContent = ended
+      ? "Replay"
+      : autoPlay
+        ? "Playing…"
+        : mobile.matches
+          ? "Tap play"
+          : "Scroll or press play";
+  }
+
+  function scrollP() {
+    if (mobile.matches) return targetP;
+    const rect = track.getBoundingClientRect();
+    const scrollable = track.offsetHeight - window.innerHeight;
+    if (scrollable <= 0) return 0;
+    return clamp(-rect.top / scrollable);
+  }
+
+  function render(p) {
+    // Phase 1: 3D drum spin (0.00 -> 0.56) with accelerating spin
+    const spinRaw = prog(p, 0, 0.56);
+    // Accelerating curve so the wheel starts readable then whips rapidly through all 20 features
+    const spinIndex = Math.pow(spinRaw, 1.35) * (count - 1);
+    const activeNum = Math.min(count, Math.floor(spinIndex) + 1);
+    counter.textContent = `${String(activeNum).padStart(2, "0")} / ${count}`;
+
+    // Phase 2: Radial explosion outward (0.56 -> 0.71)
+    const explode = easeOut(prog(p, 0.56, 0.71));
+    // Phase 3: Violent implosion into center (0.72 -> 0.85)
+    const implode = easeIn(prog(p, 0.72, 0.85));
+
+    // Focus rails & header fade out right at explosion
+    const headOp = 1 - prog(p, 0.54, 0.64);
+    head.style.opacity = headOp.toFixed(3);
+    head.style.transform = `translateY(${lerp(0, -14, 1 - headOp).toFixed(1)}px)`;
+    rails.style.opacity = (1 - prog(p, 0.54, 0.6)).toFixed(3);
+    rails.style.transform = `translate(-50%, -50%) scaleX(${lerp(1, 1.35, prog(p, 0.54, 0.6)).toFixed(3)})`;
+
+    const radius = mobile.matches ? 155 : 215;
+    const spreadScale = mobile.matches ? 0.45 : 1;
+
+    items.forEach((el, i) => {
+      // Signed distance from currently centered feature on the drum
+      const delta = i - spinIndex;
+
+      if (explode === 0) {
+        // Pure 3D cylindrical drum placement
+        const angleDeg = delta * 24;
+        const absAngle = Math.abs(angleDeg);
+        if (absAngle > 86) {
+          el.style.opacity = "0";
+          el.style.transform = "translate(-50%, -50%) scale(0.5)";
+          return;
+        }
+        const rad = (angleDeg * Math.PI) / 180;
+        const y = Math.sin(rad) * radius;
+        const z = (Math.cos(rad) - 1) * radius;
+        const focus = Math.max(0, 1 - Math.abs(delta) * 0.68);
+        const op = Math.pow(Math.cos(rad), 1.7);
+        const sc = 0.82 + 0.24 * focus;
+        el.style.opacity = op.toFixed(3);
+        el.style.borderColor =
+          focus > 0.72
+            ? "rgba(255, 255, 255, 0.34)"
+            : "rgba(255, 255, 255, 0.1)";
+        el.style.transform = `translate3d(-50%, calc(-50% + ${y.toFixed(1)}px), ${z.toFixed(1)}px) rotateX(${(-angleDeg * 0.72).toFixed(1)}deg) scale(${sc.toFixed(3)})`;
+      } else {
+        // Explode outward from drum -> then implode sharply to (0, 0)
+        const b = burst[i];
+        const x = lerp(b.ex * spreadScale * explode, 0, implode);
+        const y = lerp(b.ey * spreadScale * explode, 0, implode);
+        const z = lerp(b.ez * explode, 0, implode);
+        const rot = lerp(b.er * explode, 0, implode);
+        const sc = lerp(0.76 + 0.12 * explode, 0.12, implode);
+        const op =
+          (1 - prog(p, 0.81, 0.86)) *
+          clamp(explode * 2.2 + (Math.abs(delta) < 3.5 ? 1 : 0));
+        el.style.opacity = op.toFixed(3);
+        el.style.borderColor = "rgba(255, 255, 255, 0.2)";
+        el.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), ${z.toFixed(1)}px) rotate(${rot.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
+      }
+    });
+
+    // Dual shockwave burst on implosion impact (0.83 -> 0.98)
+    const s1 = prog(p, 0.83, 0.97);
+    const s2 = prog(p, 0.85, 1.0);
+    r1.style.opacity = (Math.sin(s1 * Math.PI) * 0.65).toFixed(3);
+    r1.style.transform = `scale(${lerp(0.6, 4.2, easeOut(s1)).toFixed(3)})`;
+    r2.style.opacity = (Math.sin(s2 * Math.PI) * 0.55).toFixed(3);
+    r2.style.transform = `scale(${lerp(0.6, 4.6, easeOut(s2)).toFixed(3)})`;
+
+    // Final Studyversal Logo + Download CTA spring reveal (0.84 -> 0.95)
+    const ctaP = prog(p, 0.84, 0.95);
+    cta.style.opacity = clamp(ctaP * 2.2).toFixed(3);
+    cta.style.transform = `scale(${(ctaP > 0 ? lerp(0.68, 1, easeBack(ctaP)) : 0.68).toFixed(3)})`;
+    cta.classList.toggle("ready", ctaP > 0.5);
+
+    progFill.style.transform = `scaleX(${p.toFixed(4)})`;
+  }
+
+  function loop(now) {
+    const dt = Math.min(50, now - last) / 1000;
+    last = now;
+    if (autoPlay) {
+      targetP = clamp(targetP + dt / 6.8);
+      currentP = targetP;
+      if (targetP >= 1) {
+        autoPlay = false;
+        manualLock = true;
+        updateIcons();
+      }
+    } else if (!mobile.matches && !manualLock) {
+      targetP = scrollP();
+      currentP += (targetP - currentP) * 0.14;
+      if (Math.abs(targetP - currentP) < 0.0004) currentP = targetP;
+      updateIcons();
+    }
+    if (inView || autoPlay) render(currentP);
+    requestAnimationFrame(loop);
+  }
+
+  toggle.onclick = () => {
+    if (currentP >= 0.995) {
+      currentP = targetP = 0;
+      autoPlay = true;
+      manualLock = true;
+    } else {
+      autoPlay = !autoPlay;
+      manualLock = true;
+    }
+    updateIcons();
+  };
+
+  addEventListener(
+    "wheel",
+    () => {
+      if (autoPlay && !mobile.matches) {
+        autoPlay = false;
+        manualLock = true;
+        updateIcons();
+      }
+    },
+    { passive: true },
+  );
+
+  new IntersectionObserver(
+    ([entry]) => {
+      inView = entry.isIntersecting;
+      if (!inView && !autoPlay && track.getBoundingClientRect().top > 0) {
+        manualLock = false;
+      }
+      if (inView && mobile.matches && currentP === 0 && !motion.matches) {
+        autoPlay = true;
+        updateIcons();
+      }
+    },
+    { threshold: [0, 0.1] },
+  ).observe(track);
+
+  render(currentP);
+  updateIcons();
+  requestAnimationFrame(loop);
+}
+finaleWheelDemo();
