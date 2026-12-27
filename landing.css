@@ -160,18 +160,18 @@ p {
 }
 h1,
 h2 {
-  font-size: clamp(48px, 5.85vw, 85px);
-  font-weight: 610;
-  line-height: 1.01;
-  letter-spacing: -0.065em;
-  word-spacing: 0.025em;
+  font-size: clamp(50px, 6.1vw, 90px);
+  font-weight: 640;
+  line-height: 0.99;
+  letter-spacing: -0.055em;
+  word-spacing: 0.02em;
 }
 p {
   color: var(--muted);
   font-weight: 440;
 }
 .intro p {
-  font-size: clamp(18px, 1.4vw, 21px);
+  font-size: clamp(19px, 1.55vw, 23px);
   text-wrap: balance;
   max-width: 21em;
   line-height: 1.45;
@@ -454,7 +454,7 @@ small {
   scroll-margin-top: -40px;
 }
 h2 {
-  font-size: clamp(48px, 5.25vw, 78px);
+  font-size: clamp(52px, 6.2vw, 94px);
 }
 .providers {
   display: flex;
@@ -548,7 +548,7 @@ h2 {
   padding: 60px 0 140px;
 }
 .exam h2 {
-  font-size: clamp(40px, 4.4vw, 66px);
+  font-size: clamp(46px, 5.4vw, 82px);
 }
 .exam p {
   font-size: 19px;
@@ -1801,7 +1801,7 @@ dialog pre:not([hidden]) ~ a {
   margin: 0 auto 56px;
 }
 .section-head h2 {
-  font-size: clamp(40px, 4.8vw, 72px);
+  font-size: clamp(48px, 5.8vw, 88px);
   text-wrap: balance;
 }
 .section-head h2 em {
@@ -2629,15 +2629,15 @@ dialog pre:not([hidden]) ~ a {
 /* Luminous white glow + Apple-style glass gloss on the Studyversal icon */
 .fin-logo-stage {
   position: relative;
-  width: 96px;
-  height: 96px;
-  margin-bottom: 22px;
+  width: 124px;
+  height: 124px;
+  margin-bottom: 24px;
   display: grid;
   place-items: center;
 }
 .fin-glow {
   position: absolute;
-  inset: -48px;
+  inset: -60px;
   border-radius: 50%;
   background: radial-gradient(
     circle,
@@ -2646,18 +2646,18 @@ dialog pre:not([hidden]) ~ a {
     rgba(255, 255, 255, 0.04) 60%,
     transparent 76%
   );
-  filter: blur(20px);
+  filter: blur(22px);
   opacity: 0;
   pointer-events: none;
   will-change: transform, opacity;
 }
 .fin-logo-wrap {
   position: relative;
-  width: 96px;
-  height: 96px;
-  border-radius: 22px;
+  width: 124px;
+  height: 124px;
+  border-radius: 28px;
   background: transparent;
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -2690,10 +2690,10 @@ dialog pre:not([hidden]) ~ a {
 }
 .fin-gloss {
   position: absolute;
-  top: -30%;
-  left: -65%;
-  width: 55%;
-  height: 165%;
+  top: -85%;
+  left: -75%;
+  width: 60%;
+  height: 270%;
   background: linear-gradient(
     90deg,
     transparent,
@@ -2707,7 +2707,7 @@ dialog pre:not([hidden]) ~ a {
   will-change: transform, opacity;
 }
 .fin-cta h2 {
-  font-size: clamp(44px, 5.2vw, 76px);
+  font-size: clamp(52px, 6.4vw, 96px);
 }
 .fin-cta .actions {
   margin-top: 30px;
@@ -2718,7 +2718,7 @@ dialog pre:not([hidden]) ~ a {
 }
 .end-sub {
   margin: 14px auto 0;
-  font-size: clamp(17px, 1.35vw, 20px);
+  font-size: clamp(18px, 1.5vw, 22px);
   color: var(--muted);
 }
 .fin-controls {
@@ -2745,11 +2745,11 @@ dialog pre:not([hidden]) ~ a {
   }
   .fin-logo-stage,
   .fin-logo-wrap {
-    width: 80px;
-    height: 80px;
+    width: 96px;
+    height: 96px;
   }
   .fin-logo-wrap {
-    border-radius: 18px;
+    border-radius: 22px;
   }
 }
 
@@ -2932,18 +2932,18 @@ dialog pre:not([hidden]) ~ a {
   padding: 24px 0;
 }
 .dunk-copy {
-  max-width: 780px;
-  min-height: 118px;
+  max-width: 960px;
+  min-height: 136px;
 }
 .dunk-copy h2 {
-  font-size: clamp(32px, 4.2vw, 58px);
-  line-height: 1.05;
+  font-size: clamp(44px, 5.8vw, 86px);
+  line-height: 1.01;
   letter-spacing: -0.055em;
   text-wrap: balance;
 }
 .dunk-copy p {
-  margin: 14px auto 0;
-  font-size: clamp(15.5px, 1.25vw, 18.5px);
+  margin: 16px auto 0;
+  font-size: clamp(17px, 1.45vw, 22px);
   max-width: 38em;
   text-wrap: balance;
   color: var(--muted);
@@ -3008,22 +3008,27 @@ dialog pre:not([hidden]) ~ a {
   will-change: transform, width, opacity;
 }
 
-/* Shockwave Rings on BOOM */
-.dunk-shock {
+/* Luminous White Glow behind merged Studyversal icon */
+.dunk-glow {
   position: absolute;
   left: 50%;
   top: 74%;
-  width: 13cqw;
-  height: 13cqw;
-  margin: -6.5cqw 0 0 -6.5cqw;
+  width: 26cqw;
+  height: 26cqw;
+  margin: -13cqw 0 0 -13cqw;
   border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.16) 34%,
+    rgba(255, 255, 255, 0.04) 60%,
+    transparent 76%
+  );
+  filter: blur(2.2cqw);
   opacity: 0;
   pointer-events: none;
+  z-index: 1;
   will-change: transform, opacity;
-}
-.dunk-shock.r2 {
-  border-color: rgba(59, 123, 255, 0.6);
 }
 
 /* Act 5 Finale: Constellation traces + subtle returning app icons */
@@ -3209,15 +3214,43 @@ dialog pre:not([hidden]) ~ a {
   will-change: transform, opacity;
 }
 .dunk-icon.sv {
-  background: #141418;
-  padding: 1.1cqw;
+  background: transparent;
+  padding: 0;
+  border-radius: 22.8%;
+  box-shadow: 0 2cqw 5.2cqw #000d;
+}
+.dunk-icon.sv::after {
+  background: linear-gradient(
+    152deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.07) 36%,
+    rgba(255, 255, 255, 0) 49%
+  );
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    0 0 0 1px rgba(255, 255, 255, 0.28),
-    0 1.8cqw 5cqw #000d;
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
 }
 .dunk-icon.sv img {
   object-fit: contain;
+  transform: scale(1.232);
+}
+.dunk-gloss {
+  position: absolute;
+  top: -85%;
+  left: -75%;
+  width: 60%;
+  height: 270%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.38),
+    transparent
+  );
+  transform: rotate(22deg) translateX(0%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  will-change: transform, opacity;
 }
 .sv-dot {
   background: #ffffff;
@@ -3301,7 +3334,7 @@ dialog pre:not([hidden]) ~ a {
   scroll-margin-top: -45px;
 }
 .lesson-copy h2 {
-  font-size: clamp(48px, 4.6vw, 72px);
+  font-size: clamp(52px, 5.6vw, 86px);
   text-wrap: balance;
   max-width: 7em;
 }

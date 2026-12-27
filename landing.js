@@ -692,8 +692,8 @@ function dunkMergeDemo() {
   const cmd = document.querySelector("#dunk-cmd");
   const cmdText = document.querySelector("#dunk-cmd-text");
   const shelf = document.querySelector("#dunk-shelf");
-  const r1 = document.querySelector("#dunk-r1");
-  const r2 = document.querySelector("#dunk-r2");
+  const dunkGlow = document.querySelector("#dunk-glow");
+  const dunkGloss = document.querySelector("#dunk-gloss");
   const constellation = document.querySelector("#dunk-constellation");
   const sv = document.querySelector("#dunk-sv");
   const svDot = sv.querySelector(".sv-dot");
@@ -830,12 +830,21 @@ function dunkMergeDemo() {
       ).toFixed(3);
     });
 
-    const shock1 = prog(p, 0.75, 0.91);
-    const shock2 = prog(p, 0.78, 0.95);
-    r1.style.opacity = (Math.sin(shock1 * Math.PI) * 0.65).toFixed(3);
-    r1.style.transform = `scale(${lerp(0.65, 3.3, easeOut(shock1)).toFixed(3)})`;
-    r2.style.opacity = (Math.sin(shock2 * Math.PI) * 0.55).toFixed(3);
-    r2.style.transform = `scale(${lerp(0.65, 3.6, easeOut(shock2)).toFixed(3)})`;
+    const glowIn = easeOut(prog(p, 0.74, 0.94));
+    const dwellP = prog(rawP, 0.84, 1.0);
+    const glowOp = glowIn * (0.72 + Math.sin(dwellP * Math.PI) * 0.28 + dwellP * 0.14);
+    const glowScale = lerp(0.75, 1.15, glowIn) + dwellP * 0.18;
+    if (dunkGlow) {
+      dunkGlow.style.opacity = Math.min(1, glowOp).toFixed(3);
+      dunkGlow.style.transform = `scale(${glowScale.toFixed(3)})`;
+    }
+
+    const glossT = prog(rawP, 0.78, 0.96);
+    if (dunkGloss) {
+      const glossOp = glossT > 0 && glossT < 1 ? Math.sin(glossT * Math.PI) * 0.9 : 0;
+      dunkGloss.style.opacity = glossOp.toFixed(3);
+      dunkGloss.style.transform = `rotate(22deg) translateX(${lerp(-20, 290, glossT).toFixed(1)}%)`;
+    }
 
     const svP = prog(p, 0.75, 0.85);
     sv.style.opacity = clamp(svP * 2.4).toFixed(3);
