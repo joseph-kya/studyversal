@@ -2552,20 +2552,6 @@ dialog pre:not([hidden]) ~ a {
   perspective: 1100px;
 }
 
-/* Focus slot rails framing the active item on the 3D drum */
-.fin-rails {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(86%, 560px);
-  height: 76px;
-  transform: translate(-50%, -50%);
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-  pointer-events: none;
-  will-change: opacity, transform;
-}
-
 /* Dual shockwave rings on implosion */
 .fin-shock {
   position: absolute;

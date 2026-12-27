@@ -949,7 +949,6 @@ function finaleWheelDemo() {
 
   const head = document.querySelector("#fin-head");
   const counter = document.querySelector("#fin-counter");
-  const rails = document.querySelector("#fin-rails");
   const wheel = document.querySelector("#fin-wheel");
   const glow = document.querySelector("#fin-glow");
   const gloss = document.querySelector("#fin-gloss");
@@ -1130,8 +1129,6 @@ function finaleWheelDemo() {
     const headOp = 1 - prog(p, 0.44, 0.52);
     head.style.opacity = headOp.toFixed(3);
     head.style.transform = `translateY(${lerp(0, -14, 1 - headOp).toFixed(1)}px)`;
-    rails.style.opacity = (1 - prog(p, 0.44, 0.5)).toFixed(3);
-    rails.style.transform = `translate(-50%, -50%) scaleX(${lerp(1, 1.35, prog(p, 0.44, 0.5)).toFixed(3)})`;
 
     const radius = mobile.matches ? 150 : 215;
     const spreadScale = mobile.matches ? 0.42 : 1;
