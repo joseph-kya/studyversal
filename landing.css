@@ -75,6 +75,23 @@ header {
   backdrop-filter: blur(20px);
   z-index: 6;
 }
+.scroll-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+.scroll-rail i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #3b7bff;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
 nav,
 footer {
   display: flex;
@@ -1722,12 +1739,41 @@ dialog pre:not([hidden]) ~ a {
   margin-bottom: 18px;
 }
 
-/* ================= IPAD + APPLE PENCIL LIVE SYNC SECTION ================= */
+/* ================= IPAD + APPLE PENCIL LIVE SYNC (SCROLL-DRIVEN) ================= */
 .ipad-section {
   border-top: 1px solid #222;
-  padding: 110px 0 120px;
+}
+.ipad-track {
+  position: relative;
+  height: 220vh;
+}
+.ipad-sticky {
+  position: sticky;
+  top: 80px;
+  height: calc(100svh - 80px);
+  min-height: 640px;
+  max-height: 920px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 0;
+}
+.ipad-sticky .section-head {
+  margin-bottom: 20px;
+}
+.ipad-sticky .kicker-tag {
+  margin-bottom: 10px;
+}
+.ipad-sticky .section-head h2 {
+  font-size: clamp(32px, 3.9vw, 54px);
+}
+.ipad-sticky .section-head p {
+  margin-top: 12px;
+  font-size: clamp(15px, 1.15vw, 17px);
 }
 .ipad-stage {
+  width: 100%;
   display: grid;
   grid-template-columns: 1fr 92px 1.08fr;
   align-items: center;
@@ -1809,20 +1855,6 @@ dialog pre:not([hidden]) ~ a {
 .ink-stroke {
   stroke-dasharray: 1200;
   stroke-dashoffset: 1200;
-  transition: stroke-dashoffset 1.4s cubic-bezier(0.35, 0, 0.25, 1);
-}
-.ipad-stage[data-step="1"] .s1,
-.ipad-stage[data-step="2"] .s1,
-.ipad-stage[data-step="3"] .s1 {
-  stroke-dashoffset: 0;
-}
-.ipad-stage[data-step="2"] .s2,
-.ipad-stage[data-step="3"] .s2 {
-  stroke-dashoffset: 0;
-}
-.ipad-stage[data-step="3"] .s3 {
-  stroke-dashoffset: 0;
-  transition-duration: 0.6s;
 }
 .ipad-hints {
   display: flex;
@@ -2337,6 +2369,17 @@ dialog pre:not([hidden]) ~ a {
 }
 
 @media (max-width: 960px) {
+  .ipad-track {
+    height: auto;
+  }
+  .ipad-sticky {
+    position: relative;
+    top: 0;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding: 72px 0;
+  }
   .ipad-stage {
     grid-template-columns: 1fr;
     gap: 18px;
@@ -2361,7 +2404,6 @@ dialog pre:not([hidden]) ~ a {
   }
 }
 @media (max-width: 640px) {
-  .ipad-section,
   .duo-section,
   .bento-section {
     padding: 72px 0;
@@ -2371,6 +2413,66 @@ dialog pre:not([hidden]) ~ a {
   }
   .bento-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ================= COHESIVE SCROLL REVEAL & REDUCED MOTION ================= */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(26px);
+    transition:
+      opacity 0.68s var(--out),
+      transform 0.72s var(--out);
+  }
+  [data-reveal="in"] {
+    opacity: 1;
+    transform: none;
+  }
+  .bento-section .bento-card {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 0.55s var(--out),
+      transform 0.6s var(--out),
+      border-color 0.22s var(--out),
+      box-shadow 0.22s var(--out);
+  }
+  .bento-section[data-reveal="in"] .bento-card {
+    opacity: 1;
+    transform: none;
+  }
+  .bento-section[data-reveal="in"] .bento-card:nth-child(2) {
+    transition-delay: 60ms;
+  }
+  .bento-section[data-reveal="in"] .bento-card:nth-child(3) {
+    transition-delay: 120ms;
+  }
+  .bento-section[data-reveal="in"] .bento-card:nth-child(4) {
+    transition-delay: 180ms;
+  }
+  .bento-section[data-reveal="in"] .bento-card:nth-child(5) {
+    transition-delay: 240ms;
+  }
+  .bento-section[data-reveal="in"] .bento-card:nth-child(6) {
+    transition-delay: 300ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dunk-track,
+  .lesson-track,
+  .ipad-track {
+    height: auto !important;
+  }
+  .dunk-void,
+  .lesson,
+  .ipad-sticky {
+    position: relative !important;
+    top: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 64px 0 !important;
   }
 }
 .capture span,
@@ -2840,13 +2942,24 @@ dialog pre:not([hidden]) ~ a {
     min-height: 100px;
   }
 }
+.lesson-section {
+  border-top: 1px solid #222;
+}
+.lesson-track {
+  position: relative;
+  height: 245vh;
+}
 .lesson {
+  position: sticky;
+  top: 80px;
+  height: calc(100svh - 80px);
+  min-height: 600px;
+  max-height: 880px;
   display: grid;
   grid-template-columns: 30% 66%;
   gap: 4%;
   align-items: center;
-  padding: 96px 0;
-  border-top: 1px solid #222;
+  padding: 24px 0;
   scroll-margin-top: -45px;
 }
 .lesson-copy h2 {
@@ -3508,7 +3621,15 @@ dialog pre:not([hidden]) ~ a {
   }
 }
 @media (max-width: 900px) {
+  .lesson-track {
+    height: auto;
+  }
   .lesson {
+    position: relative;
+    top: 0;
+    height: auto;
+    min-height: 0;
+    max-height: none;
     grid-template-columns: 1fr;
     gap: 24px;
     padding: 64px 0;

@@ -189,10 +189,41 @@ new ResizeObserver(measure).observe(document.querySelector(".hero"));
 addEventListener("resize", measure);
 document.fonts.ready.then(measure);
 
-// Codified Apple-style PDF-to-chat walkthrough (tightened 10.4s choreography + clean start/stop).
+// Global top scroll progress hairline
+const scrollRail = document.querySelector("#scroll-rail");
+if (scrollRail) {
+  const updateRail = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    scrollRail.style.transform = `scaleX(${pct.toFixed(4)})`;
+  };
+  addEventListener("scroll", updateRail, { passive: true });
+  addEventListener("resize", updateRail);
+  updateRail();
+}
+
+// Smooth scroll-reveal observer for sections
+const revealEls = [...document.querySelectorAll("[data-reveal]")];
+if (revealEls.length) {
+  const revObs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.dataset.reveal = "in";
+          revObs.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0.14 },
+  );
+  revealEls.forEach((el) => revObs.observe(el));
+}
+
+// Codified Apple-style PDF-to-chat walkthrough (60fps scroll-driven on desktop + Play/Pause/Chapters).
 function pdfWalkthrough() {
+  const track = document.querySelector("#lesson-track");
   const stage = document.querySelector("#pdf-demo");
-  if (!stage) return;
+  if (!track || !stage) return;
   const appEl = stage.querySelector(".demo-app");
   const marqueeEl = stage.querySelector(".sl-marquee");
   const diagramEl = stage.querySelector(".sl-diagram-wrap");
@@ -208,6 +239,7 @@ function pdfWalkthrough() {
   const caption = document.querySelector("#description");
   const chapters = [...document.querySelectorAll(".chapters button")];
   const bars = chapters.map((b) => b.querySelector(".ch-bar i"));
+  const narrow = matchMedia("(max-width: 900px)");
 
   const promptText = "Why does the red arrow point left?";
   const duration = 10.4;
@@ -217,13 +249,11 @@ function pdfWalkthrough() {
     [5.8, duration],
   ];
 
-  let time = motion.matches ? duration : 0;
-  let running = false;
-  let visible = false;
-  let userPaused = false;
-  let startedOnce = false;
-  let last = 0;
-  let raf = 0;
+  let currentT = motion.matches ? duration : 0;
+  let targetT = currentT;
+  let autoPlay = false;
+  let inView = false;
+  let last = performance.now();
 
   const clamp = (x) => Math.min(1, Math.max(0, x));
   const smooth = (t, a, b) => {
@@ -252,10 +282,17 @@ function pdfWalkthrough() {
     cursor.style.transform = `translate(${tx}px, ${ty}px) scale(${press ? 0.88 : 1})`;
   }
 
-  function draw(t) {
-    time = clamp(t / duration) * duration;
+  function scrollTime() {
+    if (narrow.matches) return targetT;
+    const rect = track.getBoundingClientRect();
+    const scrollable = track.offsetHeight - window.innerHeight;
+    if (scrollable <= 0) return 0;
+    return clamp(-rect.top / scrollable) * duration;
+  }
 
-    // 1. Marquee drag (0.35s -> 1.2s), Ask bar (1.2s -> 2.5s)
+  function draw(t) {
+    const time = clamp(t / duration) * duration;
+
     const drag = smooth(time, 0.35, 1.2);
     const marqueeOn = time >= 0.35 && time < 2.5;
     const askShow = time >= 1.2 && time < 2.5;
@@ -265,10 +302,8 @@ function pdfWalkthrough() {
     stage.dataset.askPress = askPress ? "on" : "";
     marqueeEl.style.transform = `scale(${marqueeOn ? drag : 0})`;
 
-    // 2. Chat drawer opens at 2.5s
     stage.dataset.chat = time >= 2.5 ? "open" : "";
 
-    // 3. Typing in composer (3.15s -> 4.95s), send press (5.5s -> 5.75s)
     const sent = time >= 5.75;
     const typing = time >= 3.15 && !sent;
     const sendPress = time >= 5.5 && time < 5.75;
@@ -290,12 +325,10 @@ function pdfWalkthrough() {
       ? "Why does the red arrow point left? ⌄"
       : "New chat ⌄";
 
-    // 4. Staggered reply reveal (6.55s -> 8.35s) + force-arrow highlight
     stage.dataset.reply =
       time >= 8.15 ? "3" : time >= 7.35 ? "2" : time >= 6.55 ? "1" : "";
     stage.dataset.highlight = time >= 6.7 && time <= 9.6 ? "force" : "";
 
-    // 5. Accurate DOM-tracked cursor choreography
     if (motion.matches) {
       cursor.style.opacity = "0";
     } else if (time >= 0.1 && time < 2.5) {
@@ -330,7 +363,6 @@ function pdfWalkthrough() {
       cursor.style.opacity = "0";
     }
 
-    // 6. Active chapter + live progress bars
     const active = time < ranges[0][1] ? 0 : time < ranges[1][1] ? 1 : 2;
     chapters.forEach((b, i) => {
       b.setAttribute("aria-pressed", i === active);
@@ -340,7 +372,6 @@ function pdfWalkthrough() {
       bars[i].style.transform = `scaleX(${fill})`;
     });
 
-    // 7. Caption
     caption.textContent =
       time < 1.2
         ? "Draw a box around the diagram."
@@ -352,81 +383,83 @@ function pdfWalkthrough() {
   }
 
   function updateToggleIcon() {
-    const ended = time >= duration;
+    const ended = currentT >= duration - 0.05;
     toggle.setAttribute(
       "aria-label",
       ended
         ? "Replay walkthrough"
-        : running
+        : autoPlay
           ? "Pause walkthrough"
           : "Play walkthrough",
     );
     icReplay.hidden = !ended;
-    icPause.hidden = ended || !running;
-    icPlay.hidden = ended || running;
+    icPause.hidden = ended || !autoPlay;
+    icPlay.hidden = ended || autoPlay;
   }
 
-  function tick(now) {
-    const dt = Math.min(80, now - last) / 1000;
+  function loop(now) {
+    const dt = Math.min(50, now - last) / 1000;
     last = now;
-    draw(time + dt);
-    if (time >= duration) {
-      running = false;
+    if (autoPlay) {
+      targetT = Math.min(duration, targetT + dt);
+      currentT = targetT;
+      if (targetT >= duration) {
+        autoPlay = false;
+        updateToggleIcon();
+      }
+    } else if (!narrow.matches) {
+      targetT = scrollTime();
+      currentT += (targetT - currentT) * 0.14;
+      if (Math.abs(targetT - currentT) < 0.004) currentT = targetT;
       updateToggleIcon();
-      return;
     }
-    raf = requestAnimationFrame(tick);
-  }
-
-  function setPlaying(val) {
-    cancelAnimationFrame(raf);
-    running = val;
-    updateToggleIcon();
-    if (running && visible) {
-      last = performance.now();
-      raf = requestAnimationFrame(tick);
-    }
+    if (inView || autoPlay) draw(currentT);
+    requestAnimationFrame(loop);
   }
 
   toggle.onclick = () => {
-    if (time >= duration) {
-      userPaused = false;
-      draw(0);
-      setPlaying(true);
+    if (currentT >= duration - 0.05) {
+      currentT = targetT = 0;
+      autoPlay = true;
     } else {
-      userPaused = running;
-      setPlaying(!running);
+      autoPlay = !autoPlay;
     }
+    updateToggleIcon();
   };
 
   chapters.forEach((btn, i) => {
     btn.onclick = () => {
-      userPaused = false;
-      draw(ranges[i][0] + 0.02);
-      setPlaying(true);
+      currentT = targetT = ranges[i][0] + 0.02;
+      autoPlay = true;
+      updateToggleIcon();
     };
   });
 
-  new IntersectionObserver(
-    ([entry]) => {
-      visible = entry.intersectionRatio >= 0.35;
-      if (visible) {
-        if (!startedOnce && !motion.matches) {
-          startedOnce = true;
-          draw(0);
-          setPlaying(true);
-        } else if (!userPaused && time < duration && !motion.matches) {
-          setPlaying(true);
-        }
-      } else {
-        cancelAnimationFrame(raf);
+  addEventListener(
+    "wheel",
+    () => {
+      if (autoPlay && !narrow.matches) {
+        autoPlay = false;
+        updateToggleIcon();
       }
     },
-    { threshold: [0, 0.35] },
-  ).observe(stage);
+    { passive: true },
+  );
 
-  draw(time);
+  new IntersectionObserver(
+    ([entry]) => {
+      inView = entry.isIntersecting;
+      if (inView && narrow.matches && currentT === 0 && !motion.matches) {
+        autoPlay = true;
+        updateToggleIcon();
+      }
+    },
+    { threshold: [0, 0.1] },
+  ).observe(track);
+
+  draw(currentT);
   updateToggleIcon();
+  requestAnimationFrame(loop);
 }
 pdfWalkthrough();
 
@@ -538,10 +571,136 @@ function workflowAnimations() {
 }
 workflowAnimations();
 
-// Scroll-triggered animations for iPad Live Sync, Moodle Inbox, and Python Coding Workbench.
+// 60fps Scroll-Driven + Play/Pause iPad Apple Pencil Live Ink Sync
+function ipadLiveSync() {
+  const track = document.querySelector("#ipad-track");
+  const stage = document.querySelector("#ipad-demo");
+  if (!track || !stage) return;
+
+  const s1 = [...stage.querySelectorAll(".s1")];
+  const s2 = [...stage.querySelectorAll(".s2")];
+  const s3 = [...stage.querySelectorAll(".s3")];
+  const progFill = document.querySelector("#ipad-prog-fill");
+  const hint = document.querySelector("#ipad-hint");
+  const toggle = document.querySelector("#ipad-toggle");
+  const icPlay = toggle.querySelector(".ic-play");
+  const icPause = toggle.querySelector(".ic-pause");
+  const icReplay = toggle.querySelector(".ic-replay");
+  const narrow = matchMedia("(max-width: 960px)");
+
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const prog = (p, a, b) => clamp((p - a) / (b - a));
+
+  let currentP = motion.matches ? 1 : 0;
+  let targetP = currentP;
+  let autoPlay = false;
+  let inView = false;
+  let last = performance.now();
+
+  function updateIcons() {
+    const ended = currentP >= 0.995;
+    icReplay.hidden = !ended;
+    icPause.hidden = ended || !autoPlay;
+    icPlay.hidden = ended || autoPlay;
+    toggle.setAttribute(
+      "aria-label",
+      ended
+        ? "Replay iPad sync animation"
+        : autoPlay
+          ? "Pause animation"
+          : "Play animation",
+    );
+    hint.textContent = ended
+      ? "Replay"
+      : autoPlay
+        ? "Writing live…"
+        : narrow.matches
+          ? "Tap play"
+          : "Scroll or press play";
+  }
+
+  function scrollP() {
+    if (narrow.matches) return targetP;
+    const rect = track.getBoundingClientRect();
+    const scrollable = track.offsetHeight - window.innerHeight;
+    if (scrollable <= 0) return 0;
+    return clamp(-rect.top / scrollable);
+  }
+
+  function render(p) {
+    const p1 = prog(p, 0.04, 0.38);
+    const p2 = prog(p, 0.38, 0.74);
+    const p3 = prog(p, 0.74, 0.86);
+    s1.forEach((el) => (el.style.strokeDashoffset = (1200 * (1 - p1)).toFixed(1)));
+    s2.forEach((el) => (el.style.strokeDashoffset = (1200 * (1 - p2)).toFixed(1)));
+    s3.forEach((el) => (el.style.strokeDashoffset = (1200 * (1 - p3)).toFixed(1)));
+
+    stage.dataset.step = p >= 0.86 ? "3" : p >= 0.36 ? "2" : p >= 0.08 ? "1" : "";
+    progFill.style.transform = `scaleX(${p.toFixed(4)})`;
+  }
+
+  function loop(now) {
+    const dt = Math.min(50, now - last) / 1000;
+    last = now;
+    if (autoPlay) {
+      targetP = clamp(targetP + dt / 5.4);
+      currentP = targetP;
+      if (targetP >= 1) {
+        autoPlay = false;
+        updateIcons();
+      }
+    } else if (!narrow.matches) {
+      targetP = scrollP();
+      currentP += (targetP - currentP) * 0.14;
+      if (Math.abs(targetP - currentP) < 0.0005) currentP = targetP;
+      updateIcons();
+    }
+    if (inView || autoPlay) render(currentP);
+    requestAnimationFrame(loop);
+  }
+
+  toggle.onclick = () => {
+    if (currentP >= 0.995) {
+      currentP = targetP = 0;
+      autoPlay = true;
+    } else {
+      autoPlay = !autoPlay;
+    }
+    updateIcons();
+  };
+
+  addEventListener(
+    "wheel",
+    () => {
+      if (autoPlay && !narrow.matches) {
+        autoPlay = false;
+        updateIcons();
+      }
+    },
+    { passive: true },
+  );
+
+  new IntersectionObserver(
+    ([entry]) => {
+      inView = entry.isIntersecting;
+      if (inView && narrow.matches && currentP === 0 && !motion.matches) {
+        autoPlay = true;
+        updateIcons();
+      }
+    },
+    { threshold: [0, 0.1] },
+  ).observe(track);
+
+  render(currentP);
+  updateIcons();
+  requestAnimationFrame(loop);
+}
+ipadLiveSync();
+
+// Scroll-triggered animations for Moodle Inbox and interactive Python Coding Workbench.
 function observeStepper(selector, steps, loopMs) {
   const el = document.querySelector(selector);
-  if (!el) return;
+  if (!el) return null;
   let visible = false;
   let timers = [];
   const clear = () => {
@@ -568,16 +727,8 @@ function observeStepper(selector, steps, loopMs) {
     },
     { threshold: [0, 0.3] },
   ).observe(el);
+  return run;
 }
-observeStepper(
-  "#ipad-demo",
-  [
-    [500, 1],
-    [2200, 2],
-    [4000, 3],
-  ],
-  7400,
-);
 observeStepper(
   "#moodle-demo",
   [
@@ -587,15 +738,17 @@ observeStepper(
   ],
   6200,
 );
-observeStepper(
+const rerunCode = observeStepper(
   "#code-demo",
   [
-    [700, 1],
-    [1400, 2],
-    [2100, 3],
+    [600, 1],
+    [1250, 2],
+    [1900, 3],
   ],
   5600,
 );
+const codeRunBtn = document.querySelector("#code-run-btn");
+if (codeRunBtn && rerunCode) codeRunBtn.onclick = rerunCode;
 
 // Continuous 60fps Scroll-Driven + Play/Pause Void -> Dock -> Cmd+Tab Wave -> BOOM -> Constellation
 function dunkMergeDemo() {
@@ -826,6 +979,7 @@ function dunkMergeDemo() {
       // Silky Apple-style inertia damping
       currentP += (targetP - currentP) * 0.14;
       if (Math.abs(targetP - currentP) < 0.0004) currentP = targetP;
+      updateIcons();
     }
 
     if (inView || autoPlay) {

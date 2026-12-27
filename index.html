@@ -40,8 +40,8 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="landing.css?v=198a32c197" />
-    <script defer src="landing.js?v=30bd3b2702"></script>
+    <link rel="stylesheet" href="landing.css?v=7baee6e639" />
+    <script defer src="landing.js?v=4fe09c96a5"></script>
   </head>
   <body>
     <svg style="display: none" aria-hidden="true">
@@ -87,6 +87,7 @@
       </symbol>
     </svg>
     <header>
+      <div class="scroll-rail" aria-hidden="true"><i id="scroll-rail"></i></div>
       <nav class="wrap">
         <a class="brand" href="#home"
           ><img src="studyversal.png" alt="" />Studyversal</a
@@ -451,27 +452,33 @@
         </div>
       </section>
 
-      <section id="features" class="lesson wrap">
-        <div class="lesson-copy">
-          <h2>Ask about <em>this</em> part.</h2>
-          <p>
-            Draw a box around a diagram in a PDF and click <b>Ask</b>. The chat
-            opens beside the slide with the image attached.
-          </p>
-          <div class="chapters" role="group" aria-label="PDF walkthrough steps">
-            <button aria-pressed="true" data-chapter="0">
-              <span class="ch-bar"><i></i></span>Select the diagram
-            </button>
-            <button aria-pressed="false" data-chapter="1">
-              <span class="ch-bar"><i></i></span>Ask in context
-            </button>
-            <button aria-pressed="false" data-chapter="2">
-              <span class="ch-bar"><i></i></span>See the explanation
-            </button>
-          </div>
-        </div>
+      <section id="features" class="lesson-section">
+        <div class="lesson-track" id="lesson-track">
+          <div class="lesson wrap">
+            <div class="lesson-copy">
+              <h2>Ask about <em>this</em> part.</h2>
+              <p>
+                Draw a box around a diagram in a PDF and click <b>Ask</b>. The
+                chat opens beside the slide with the image attached.
+              </p>
+              <div
+                class="chapters"
+                role="group"
+                aria-label="PDF walkthrough steps"
+              >
+                <button aria-pressed="true" data-chapter="0">
+                  <span class="ch-bar"><i></i></span>Select the diagram
+                </button>
+                <button aria-pressed="false" data-chapter="1">
+                  <span class="ch-bar"><i></i></span>Ask in context
+                </button>
+                <button aria-pressed="false" data-chapter="2">
+                  <span class="ch-bar"><i></i></span>See the explanation
+                </button>
+              </div>
+            </div>
 
-        <div class="lesson-player">
+            <div class="lesson-player">
           <div
             class="codified-stage"
             id="pdf-demo"
@@ -839,8 +846,10 @@
             <p id="description">Draw a box around the diagram.</p>
           </div>
         </div>
+          </div>
+        </div>
       </section>
-      <section class="workflow wrap" id="practice">
+      <section class="workflow wrap" id="practice" data-reveal>
         <h2>From lecture to exam day.</h2>
         <div class="tools" role="group" aria-label="Explore Studyversal">
           <button aria-pressed="true">Notes</button
@@ -1168,24 +1177,28 @@
         </form>
         <img alt="" />
       </dialog>
-      <section class="ipad-section wrap" id="ipad">
-        <div class="section-head">
-          <span class="kicker-tag">iPad + Apple Pencil · Live Sync</span>
-          <h2>Solve by hand on iPad.<br />Watch it <em>live</em> on your Mac.</h2>
-          <p>
-            Work through exercise sheets with Apple Pencil, one problem per
-            page, with three-step hints when you’re stuck. Your Mac mirrors
-            every stroke as you write it, checks your answer beside the page,
-            and brings back what went wrong before the exam.
-          </p>
-        </div>
+      <section class="ipad-section" id="ipad">
+        <div class="ipad-track" id="ipad-track">
+          <div class="ipad-sticky wrap">
+            <div class="section-head">
+              <span class="kicker-tag">iPad + Apple Pencil · Live Sync</span>
+              <h2>
+                Solve by hand on iPad.<br />Watch it <em>live</em> on your Mac.
+              </h2>
+              <p>
+                Work through exercise sheets with Apple Pencil, one problem per
+                page, with three-step hints when you’re stuck. Your Mac mirrors
+                every stroke as you write it, checks your answer beside the
+                page, and brings back what went wrong before the exam.
+              </p>
+            </div>
 
-        <div
-          class="ipad-stage"
-          id="ipad-demo"
-          role="region"
-          aria-label="Animated iPad Apple Pencil handwriting syncing live to Studyversal for Mac"
-        >
+            <div
+              class="ipad-stage"
+              id="ipad-demo"
+              role="region"
+              aria-label="Scroll-driven iPad Apple Pencil handwriting syncing live to Studyversal for Mac"
+            >
           <!-- iPad Pro Frame -->
           <div class="ipad-device">
             <div class="ipad-screen">
@@ -1306,9 +1319,40 @@
             </div>
           </div>
         </div>
+
+        <div class="dunk-controls">
+          <button
+            class="stage-control"
+            id="ipad-toggle"
+            aria-label="Play iPad sync animation"
+          >
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 4.5v15l12.5-7.5z" />
+            </svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true" hidden>
+              <rect x="6" y="4" width="4" height="16" rx="1" />
+              <rect x="14" y="4" width="4" height="16" rx="1" />
+            </svg>
+            <svg
+              class="ic-replay"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              hidden
+            >
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </button>
+          <div class="dunk-prog" aria-hidden="true">
+            <i id="ipad-prog-fill"></i>
+          </div>
+          <span class="dunk-hint" id="ipad-hint">Scroll or press play</span>
+        </div>
+          </div>
+        </div>
       </section>
 
-      <section class="duo-section wrap" id="autopilot">
+      <section class="duo-section wrap" id="autopilot" data-reveal>
         <div class="duo-grid">
           <!-- Moodle Inbox Card -->
           <div class="feature-showcase" id="moodle-demo">
@@ -1364,7 +1408,9 @@
             <div class="fs-window code-win">
               <div class="code-bar">
                 <span>oscillations.py</span>
-                <span class="code-run-btn">Check</span>
+                <button type="button" class="code-run-btn" id="code-run-btn">
+                  Check
+                </button>
               </div>
               <pre class="code-editor"><code><span class="kw">from</span> math <span class="kw">import</span> pi, sqrt
 
@@ -1380,7 +1426,7 @@
         </div>
       </section>
 
-      <section class="exam wrap">
+      <section class="exam wrap" data-reveal>
         <div>
           <h2>Already know last year’s exam by heart?</h2>
           <p>
@@ -1412,7 +1458,7 @@
           </div>
         </div>
       </section>
-      <section class="bento-section wrap" id="more">
+      <section class="bento-section wrap" id="more" data-reveal>
         <div class="section-head">
           <span class="kicker-tag">Built to stay out of your way</span>
           <h2>Everything stays yours.</h2>
