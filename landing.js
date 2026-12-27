@@ -134,7 +134,13 @@ const poses = [
   [0.52, 0.081, 12, 0.116],
   [1.015, 0.795, -12, 0.112],
 ];
+const tilePhysics = [
+  { delay: 0.0, dur: 0.84, arcX: -46, liftY: -44, tumble: -190, rock: 12 },
+  { delay: 0.07, dur: 0.85, arcX: 34, liftY: -56, tumble: 170, rock: -10 },
+  { delay: 0.14, dur: 0.86, arcX: 48, liftY: -34, tumble: -155, rock: 11 },
+];
 let paths, travel, start, frame, departure;
+let smoothTileP = motion.matches ? 1 : 0;
 function measure() {
   cancelAnimationFrame(frame);
   const box = {
@@ -146,7 +152,7 @@ function measure() {
   departure = Math.max(0, start - innerHeight * 0.35);
   const destination =
     document.querySelector(".providers").getBoundingClientRect().top + scrollY;
-  travel = Math.max(180, destination - innerHeight * 0.63 - departure);
+  travel = Math.max(220, destination - innerHeight * 0.58 - departure);
   paths = tiles.map((tile, i) => {
     const slot = tile.parentElement.getBoundingClientRect();
     const [x, y, angle, size] = poses[i];
@@ -157,25 +163,80 @@ function measure() {
       angle,
     };
   });
+  smoothTileP = motion.matches
+    ? 1
+    : Math.min(1, Math.max(0, (scrollY - departure) / travel));
   render(performance.now());
 }
 function render(time = 0) {
   frame = 0;
-  const progress = motion.matches
+  const targetP = motion.matches
     ? 1
     : Math.min(1, Math.max(0, (scrollY - departure) / travel));
-  const remaining = 1 - progress * progress * (3 - 2 * progress);
+  if (motion.matches) {
+    smoothTileP = 1;
+  } else {
+    smoothTileP += (targetP - smoothTileP) * 0.18;
+    if (Math.abs(targetP - smoothTileP) < 0.0005) smoothTileP = targetP;
+  }
+
   tiles.forEach((tile, i) => {
     const { x, y, scale, angle } = paths[i];
+    const ph = tilePhysics[i];
+    const t = Math.min(1, Math.max(0, (smoothTileP - ph.delay) / ph.dur));
+
+    if (t >= 1) {
+      tile.style.transform = "";
+      return;
+    }
+
     const drift = Math.sin(time / 1300 + i * 2);
-    tile.style.transform = remaining
-      ? `translate(${x * remaining}px, ${(y + drift * 6) * remaining}px)
-         rotate(${(angle + drift * 3) * remaining}deg)
-         scale(${1 + (scale - 1) * remaining})`
-      : "";
+    if (t <= 0) {
+      tile.style.transform = `translate(${x.toFixed(2)}px, ${(y + drift * 6).toFixed(2)}px)
+        rotate(${(angle + drift * 3).toFixed(2)}deg)
+        scale(${scale.toFixed(4)})`;
+      return;
+    }
+
+    const landAt = 0.78;
+    if (t < landAt) {
+      // Parabolic gravity drop with upward release pop + mid-air tumble
+      const f = t / landAt;
+      const easeOut = 1 - Math.pow(1 - f, 3);
+      const gravY = f * f * (1.85 - 0.85 * f); // accelerates under gravity
+      const remX = 1 - easeOut;
+      const remY = 1 - gravY;
+      const curX = x * remX + Math.sin(f * Math.PI) * ph.arcX;
+      const curY =
+        (y + drift * 6 * (1 - f)) * remY + Math.sin(f * Math.PI) * ph.liftY;
+      const curRot =
+        angle * (1 - f) +
+        ph.tumble * Math.sin(f * Math.PI) +
+        ph.rock * f * f;
+      const curScale = 1 + (scale - 1) * (1 - easeOut);
+      tile.style.transform = `translate(${curX.toFixed(2)}px, ${curY.toFixed(2)}px)
+        rotate(${curRot.toFixed(2)}deg)
+        scale(${curScale.toFixed(4)})`;
+    } else {
+      // Tactile landing stumble, damped bounce + squash/stretch settle
+      const b = (t - landAt) / (1 - landAt);
+      const decay = Math.exp(-b * 3.1);
+      const bounceY = -Math.abs(Math.sin(b * Math.PI * 2)) * decay * 28;
+      const stumbleX = Math.sin(b * Math.PI * 2) * decay * ph.rock * 0.85;
+      const rot = Math.cos(b * Math.PI * 2.5) * Math.exp(-b * 3.4) * ph.rock;
+      const impact = Math.sin(b * Math.PI * 3) * Math.exp(-b * 5.2);
+      const sx = 1 + impact * 0.08;
+      const sy = 1 - impact * 0.08;
+      tile.style.transform = `translate(${stumbleX.toFixed(2)}px, ${bounceY.toFixed(2)}px)
+        rotate(${rot.toFixed(2)}deg)
+        scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
+    }
   });
-  if (remaining && scrollY + innerHeight > start)
-    frame = requestAnimationFrame(render);
+
+  const needsLoop =
+    Math.abs(targetP - smoothTileP) > 0.0005 ||
+    (smoothTileP < 1 && scrollY + innerHeight > start);
+  if (needsLoop) frame = requestAnimationFrame(render);
 }
 addEventListener(
   "scroll",
