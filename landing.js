@@ -1101,7 +1101,7 @@ function dunkMergeDemo() {
 }
 dunkMergeDemo();
 
-// 60fps Scroll-Driven 3D Feature Drum -> Radial Explosion -> Implosion -> Studyversal Logo + Download
+// Pure Scroll-Driven 60fps 100-Feature 3D Drum -> Explosion -> Implosion -> Studyversal Logo + Download
 function finaleWheelDemo() {
   const track = document.querySelector("#finale-track");
   const root = document.querySelector("#finale-demo");
@@ -1110,28 +1110,140 @@ function finaleWheelDemo() {
   const head = document.querySelector("#fin-head");
   const counter = document.querySelector("#fin-counter");
   const rails = document.querySelector("#fin-rails");
+  const wheel = document.querySelector("#fin-wheel");
   const r1 = document.querySelector("#fin-r1");
   const r2 = document.querySelector("#fin-r2");
   const cta = document.querySelector("#fin-cta");
-  const progFill = document.querySelector("#fin-prog-fill");
-  const hint = document.querySelector("#fin-hint");
-  const toggle = document.querySelector("#fin-toggle");
-  const icPlay = toggle.querySelector(".ic-play");
-  const icPause = toggle.querySelector(".ic-pause");
-  const icReplay = toggle.querySelector(".ic-replay");
-  const items = [...root.querySelectorAll(".fin-item")];
   const mobile = matchMedia("(max-width: 760px)");
 
-  const count = items.length;
-  // Deterministic 360-degree golden-angle radial explosion vectors for each feature chip
+  // 100 peak Studyversal features (first 20 = flagship bangers, 21..100 = deep real capabilities)
+  const features = [
+    "Box any diagram, ask AI",
+    "Apple Pencil live ink sync",
+    "Past-exam twin generator",
+    "Moodle daily auto-filing",
+    "FSRS spaced repetition",
+    "Interactive knowledge map",
+    "Local Python hidden tests",
+    "One-click AI Undo",
+    "Zero-server Drive sync",
+    "Side chats without losing flow",
+    "Printable refresher drills",
+    "Editable About me.md memory",
+    "100% local Markdown & PDFs",
+    "Full Anki deck & history import",
+    "Split any two files with ⌘D",
+    "Instant ⌘K library search",
+    "Bring Claude, Codex or Antigravity",
+    "Three-step handwriting hints",
+    "Auto-rescheduling exam plans",
+    "Custom plain-text /skills",
+    "Handwriting OCR verification",
+    "Mistakes resurface before exams",
+    "Card-to-slide deep links",
+    "Flag cards for instant AI rewording",
+    "LaTeX & KaTeX equation rendering",
+    "Mermaid diagram blocks",
+    "Callout & theorem boxes",
+    "Wiki-links between notes",
+    "Slide-to-note auto pairing",
+    "PDF full-text search",
+    "PDF region image snipping",
+    "Select text to quote in chat",
+    "@-mention notes, slides & chats",
+    "Multi-question AI tick boxes",
+    "Auto-naming chat threads",
+    "Pin & organize chats in folders",
+    "iPhone & iPad companion apps",
+    "Remote Mac AI from your phone",
+    "Offline-first studying",
+    "Multiple course profiles",
+    "Separate Google Drive per profile",
+    "Separate Moodle per profile",
+    "Moodle exam date detection",
+    "Smart inbox file suggestions",
+    "Drag-and-drop inbox sorting",
+    "One-click Moodle filing undo",
+    "Daily workload balancing",
+    "Free-day smart suggestions",
+    "Missed-day automatic catch-up",
+    "Plain-text editable Plan.md",
+    "Countdown to every exam",
+    "Per-course readiness tracking",
+    "Weak-topic drill insertion",
+    "Worked solutions in separate notes",
+    "Exercise sheet twin variations",
+    "Mark-what-you-missed feedback",
+    "Verified-only coding problems",
+    "Stepped coding hints",
+    "Local stdin/stdout test runner",
+    "Zero cloud code execution",
+    "Zero third-party servers",
+    "Hidden app-only Drive folder",
+    "Instant cross-Mac library sync",
+    "No vendor lock-in ever",
+    "Open notes in any editor",
+    "Git-friendly plain folder layout",
+    "Keyboard-first navigation",
+    "⌘1–⌘5 instant view switching",
+    "Mouse back/forward history",
+    "Document outline edge rail",
+    "Clean dark & light themes",
+    "Warm sand paper color theme",
+    "Distraction-free study mode",
+    "Zero-bloat native Electron speed",
+    "No extra AI subscription fee",
+    "Your provider’s own rate limits",
+    "Switch AI providers mid-semester",
+    "Model & reasoning selector",
+    "Context-aware split-pane chat",
+    "Auto-linked lecture sources",
+    "Card pause & resume controls",
+    "Daily new-card pacing dial",
+    "Retention rate analytics",
+    "Upcoming review forecast bars",
+    "Deck-scoped or global sessions",
+    "iPad grid & ruled paper modes",
+    "Night-mode ink inversion",
+    "Per-problem iPad canvases",
+    "Live Mac scroll-follow on iPad",
+    "Instant iPad clip capture",
+    "AI-discovered concept links",
+    "Library insight highlights",
+    "Interactive first-run tutorial",
+    "Sample physics library built in",
+    "Custom slash prompt templates",
+    "Per-course exam property dates",
+    "Zero ads, zero tracking",
+    "Built for 2 a.m. exam prep",
+    "Fast on Apple Silicon",
+    "Every tool. One syllabus.",
+  ];
+
+  const count = features.length;
+  const items = features.map((label, i) => {
+    const el = document.createElement("div");
+    el.className = "fin-item";
+    el.innerHTML = `<b>${String(i + 1).padStart(3, "0")}</b>${label}`;
+    el.style.opacity = "0";
+    wheel.appendChild(el);
+    return el;
+  });
+
+  // Pick 34 well-distributed items to form the high-impact 3D radial explosion cloud
+  const burstIndices = new Set();
+  for (let k = 0; k < 34; k++) burstIndices.add(Math.floor((k * count) / 34));
+  burstIndices.add(count - 1);
+
   const burst = items.map((_, i) => {
     const angle = i * 2.39996 + 0.35;
-    const ring = 0.55 + ((i * 37) % 100) / 145;
+    const ring = 0.45 + ((i * 37) % 100) / 135;
     return {
-      ex: Math.cos(angle) * 420 * ring,
-      ey: Math.sin(angle) * 200 * ring,
-      ez: ((i % 5) - 2) * 55,
-      er: ((i % 2 ? 1 : -1) * (8 + (i % 5) * 4)),
+      inBurst: burstIndices.has(i),
+      ex: Math.cos(angle) * 460 * ring,
+      ey: Math.sin(angle) * 215 * ring,
+      ez: ((i % 5) - 2) * 65,
+      er: (i % 2 ? 1 : -1) * (6 + (i % 6) * 3.5),
     };
   });
 
@@ -1148,35 +1260,9 @@ function finaleWheelDemo() {
 
   let currentP = motion.matches ? 1 : 0;
   let targetP = currentP;
-  let autoPlay = false;
-  let manualLock = false;
   let inView = false;
-  let last = performance.now();
-
-  function updateIcons() {
-    const ended = currentP >= 0.995;
-    icReplay.hidden = !ended;
-    icPause.hidden = ended || !autoPlay;
-    icPlay.hidden = ended || autoPlay;
-    toggle.setAttribute(
-      "aria-label",
-      ended
-        ? "Replay finale animation"
-        : autoPlay
-          ? "Pause finale animation"
-          : "Play finale animation",
-    );
-    hint.textContent = ended
-      ? "Replay"
-      : autoPlay
-        ? "Playing…"
-        : mobile.matches
-          ? "Tap play"
-          : "Scroll or press play";
-  }
 
   function scrollP() {
-    if (mobile.matches) return targetP;
     const rect = track.getBoundingClientRect();
     const scrollable = track.offsetHeight - window.innerHeight;
     if (scrollable <= 0) return 0;
@@ -1184,39 +1270,39 @@ function finaleWheelDemo() {
   }
 
   function render(p) {
-    // Phase 1: 3D drum spin (0.00 -> 0.56) with accelerating spin
-    const spinRaw = prog(p, 0, 0.56);
-    // Accelerating curve so the wheel starts readable then whips rapidly through all 20 features
-    const spinIndex = Math.pow(spinRaw, 1.35) * (count - 1);
+    // Phase 1 (0.00 -> 0.58): 100-feature 3D drum spin
+    // First 20 features get generous readable travel (0.00 -> 0.28), then 21..100 rocket into hyper-speed (0.28 -> 0.58)!
+    let spinIndex;
+    if (p <= 0.28) {
+      spinIndex = prog(p, 0, 0.28) * 19;
+    } else {
+      const fast = prog(p, 0.28, 0.58);
+      spinIndex = 19 + Math.pow(fast, 1.45) * (count - 20);
+    }
     const activeNum = Math.min(count, Math.floor(spinIndex) + 1);
-    counter.textContent = `${String(activeNum).padStart(2, "0")} / ${count}`;
+    counter.textContent = `${String(activeNum).padStart(3, "0")} / ${count}`;
 
-    // Phase 2: Radial explosion outward (0.56 -> 0.71)
-    const explode = easeOut(prog(p, 0.56, 0.71));
-    // Phase 3: Violent implosion into center (0.72 -> 0.85)
-    const implode = easeIn(prog(p, 0.72, 0.85));
+    // Phase 2: Radial 3D explosion (0.58 -> 0.72)
+    const explode = easeOut(prog(p, 0.58, 0.72));
+    // Phase 3: Violent implosion into center (0.73 -> 0.86)
+    const implode = easeIn(prog(p, 0.73, 0.86));
 
-    // Focus rails & header fade out right at explosion
-    const headOp = 1 - prog(p, 0.54, 0.64);
+    const headOp = 1 - prog(p, 0.56, 0.64);
     head.style.opacity = headOp.toFixed(3);
     head.style.transform = `translateY(${lerp(0, -14, 1 - headOp).toFixed(1)}px)`;
-    rails.style.opacity = (1 - prog(p, 0.54, 0.6)).toFixed(3);
-    rails.style.transform = `translate(-50%, -50%) scaleX(${lerp(1, 1.35, prog(p, 0.54, 0.6)).toFixed(3)})`;
+    rails.style.opacity = (1 - prog(p, 0.56, 0.62)).toFixed(3);
+    rails.style.transform = `translate(-50%, -50%) scaleX(${lerp(1, 1.35, prog(p, 0.56, 0.62)).toFixed(3)})`;
 
-    const radius = mobile.matches ? 155 : 215;
-    const spreadScale = mobile.matches ? 0.45 : 1;
+    const radius = mobile.matches ? 150 : 215;
+    const spreadScale = mobile.matches ? 0.42 : 1;
 
     items.forEach((el, i) => {
-      // Signed distance from currently centered feature on the drum
       const delta = i - spinIndex;
 
       if (explode === 0) {
-        // Pure 3D cylindrical drum placement
         const angleDeg = delta * 24;
-        const absAngle = Math.abs(angleDeg);
-        if (absAngle > 86) {
-          el.style.opacity = "0";
-          el.style.transform = "translate(-50%, -50%) scale(0.5)";
+        if (Math.abs(angleDeg) > 86) {
+          if (el.style.opacity !== "0") el.style.opacity = "0";
           return;
         }
         const rad = (angleDeg * Math.PI) / 180;
@@ -1232,100 +1318,57 @@ function finaleWheelDemo() {
             : "rgba(255, 255, 255, 0.1)";
         el.style.transform = `translate3d(-50%, calc(-50% + ${y.toFixed(1)}px), ${z.toFixed(1)}px) rotateX(${(-angleDeg * 0.72).toFixed(1)}deg) scale(${sc.toFixed(3)})`;
       } else {
-        // Explode outward from drum -> then implode sharply to (0, 0)
         const b = burst[i];
+        if (!b.inBurst) {
+          if (el.style.opacity !== "0") el.style.opacity = "0";
+          return;
+        }
         const x = lerp(b.ex * spreadScale * explode, 0, implode);
         const y = lerp(b.ey * spreadScale * explode, 0, implode);
         const z = lerp(b.ez * explode, 0, implode);
         const rot = lerp(b.er * explode, 0, implode);
-        const sc = lerp(0.76 + 0.12 * explode, 0.12, implode);
-        const op =
-          (1 - prog(p, 0.81, 0.86)) *
-          clamp(explode * 2.2 + (Math.abs(delta) < 3.5 ? 1 : 0));
+        const sc = lerp(0.72 + 0.14 * explode, 0.1, implode);
+        const op = (1 - prog(p, 0.82, 0.87)) * clamp(explode * 2.5);
         el.style.opacity = op.toFixed(3);
-        el.style.borderColor = "rgba(255, 255, 255, 0.2)";
+        el.style.borderColor = "rgba(255, 255, 255, 0.22)";
         el.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), ${z.toFixed(1)}px) rotate(${rot.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
       }
     });
 
-    // Dual shockwave burst on implosion impact (0.83 -> 0.98)
-    const s1 = prog(p, 0.83, 0.97);
-    const s2 = prog(p, 0.85, 1.0);
+    // Dual shockwave burst on implosion impact (0.84 -> 0.98)
+    const s1 = prog(p, 0.84, 0.97);
+    const s2 = prog(p, 0.86, 1.0);
     r1.style.opacity = (Math.sin(s1 * Math.PI) * 0.65).toFixed(3);
     r1.style.transform = `scale(${lerp(0.6, 4.2, easeOut(s1)).toFixed(3)})`;
     r2.style.opacity = (Math.sin(s2 * Math.PI) * 0.55).toFixed(3);
     r2.style.transform = `scale(${lerp(0.6, 4.6, easeOut(s2)).toFixed(3)})`;
 
-    // Final Studyversal Logo + Download CTA spring reveal (0.84 -> 0.95)
-    const ctaP = prog(p, 0.84, 0.95);
+    // Final Studyversal Logo + Download CTA spring reveal (0.85 -> 0.95)
+    const ctaP = prog(p, 0.85, 0.95);
     cta.style.opacity = clamp(ctaP * 2.2).toFixed(3);
     cta.style.transform = `scale(${(ctaP > 0 ? lerp(0.68, 1, easeBack(ctaP)) : 0.68).toFixed(3)})`;
     cta.classList.toggle("ready", ctaP > 0.5);
-
-    progFill.style.transform = `scaleX(${p.toFixed(4)})`;
   }
 
-  function loop(now) {
-    const dt = Math.min(50, now - last) / 1000;
-    last = now;
-    if (autoPlay) {
-      targetP = clamp(targetP + dt / 6.8);
-      currentP = targetP;
-      if (targetP >= 1) {
-        autoPlay = false;
-        manualLock = true;
-        updateIcons();
-      }
-    } else if (!mobile.matches && !manualLock) {
+  function loop() {
+    if (!motion.matches) {
       targetP = scrollP();
       currentP += (targetP - currentP) * 0.14;
       if (Math.abs(targetP - currentP) < 0.0004) currentP = targetP;
-      updateIcons();
     }
-    if (inView || autoPlay) render(currentP);
+    if (inView) render(currentP);
     requestAnimationFrame(loop);
   }
-
-  toggle.onclick = () => {
-    if (currentP >= 0.995) {
-      currentP = targetP = 0;
-      autoPlay = true;
-      manualLock = true;
-    } else {
-      autoPlay = !autoPlay;
-      manualLock = true;
-    }
-    updateIcons();
-  };
-
-  addEventListener(
-    "wheel",
-    () => {
-      if (autoPlay && !mobile.matches) {
-        autoPlay = false;
-        manualLock = true;
-        updateIcons();
-      }
-    },
-    { passive: true },
-  );
 
   new IntersectionObserver(
     ([entry]) => {
       inView = entry.isIntersecting;
-      if (!inView && !autoPlay && track.getBoundingClientRect().top > 0) {
-        manualLock = false;
-      }
-      if (inView && mobile.matches && currentP === 0 && !motion.matches) {
-        autoPlay = true;
-        updateIcons();
-      }
+      if (inView) render(currentP);
     },
-    { threshold: [0, 0.1] },
+    { threshold: [0, 0.05] },
   ).observe(track);
 
   render(currentP);
-  updateIcons();
   requestAnimationFrame(loop);
 }
 finaleWheelDemo();
