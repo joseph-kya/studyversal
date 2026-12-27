@@ -219,7 +219,7 @@ if (revealEls.length) {
   revealEls.forEach((el) => revObs.observe(el));
 }
 
-// Codified Apple-style PDF-to-chat walkthrough (60fps scroll-driven on desktop + Play/Pause/Chapters).
+// Pure Scroll-Driven 60fps PDF-to-chat walkthrough (with end-dwell leeway + chapter jump-scroll).
 function pdfWalkthrough() {
   const track = document.querySelector("#lesson-track");
   const stage = document.querySelector("#pdf-demo");
@@ -232,17 +232,14 @@ function pdfWalkthrough() {
   const cursor = document.querySelector("#demo-cursor");
   const typedEl = document.querySelector("#dc-typed");
   const titleEl = document.querySelector("#dc-title");
-  const toggle = document.querySelector("#demo-toggle");
-  const icPause = toggle.querySelector(".ic-pause");
-  const icPlay = toggle.querySelector(".ic-play");
-  const icReplay = toggle.querySelector(".ic-replay");
   const caption = document.querySelector("#description");
   const chapters = [...document.querySelectorAll(".chapters button")];
   const bars = chapters.map((b) => b.querySelector(".ch-bar i"));
-  const narrow = matchMedia("(max-width: 900px)");
 
   const promptText = "Why does the red arrow point left?";
   const duration = 10.4;
+  // Animation completes by 82% of scroll track; final 18% is breathing dwell time
+  const activeSpan = 0.82;
   const ranges = [
     [0, 2.55],
     [2.55, 5.8],
@@ -251,10 +248,7 @@ function pdfWalkthrough() {
 
   let currentT = motion.matches ? duration : 0;
   let targetT = currentT;
-  let autoPlay = false;
-  let manualLock = false;
   let inView = false;
-  let last = performance.now();
 
   const clamp = (x) => Math.min(1, Math.max(0, x));
   const smooth = (t, a, b) => {
@@ -284,11 +278,11 @@ function pdfWalkthrough() {
   }
 
   function scrollTime() {
-    if (narrow.matches) return targetT;
     const rect = track.getBoundingClientRect();
     const scrollable = track.offsetHeight - window.innerHeight;
     if (scrollable <= 0) return 0;
-    return clamp(-rect.top / scrollable) * duration;
+    const p = clamp(-rect.top / scrollable);
+    return clamp(p / activeSpan) * duration;
   }
 
   function draw(t) {
@@ -383,92 +377,38 @@ function pdfWalkthrough() {
             : "Studyversal reads your lecture note and explains the exact diagram.";
   }
 
-  function updateToggleIcon() {
-    const ended = currentT >= duration - 0.05;
-    toggle.setAttribute(
-      "aria-label",
-      ended
-        ? "Replay walkthrough"
-        : autoPlay
-          ? "Pause walkthrough"
-          : "Play walkthrough",
-    );
-    icReplay.hidden = !ended;
-    icPause.hidden = ended || !autoPlay;
-    icPlay.hidden = ended || autoPlay;
-  }
-
-  function loop(now) {
-    const dt = Math.min(50, now - last) / 1000;
-    last = now;
-    if (autoPlay) {
-      targetT = Math.min(duration, targetT + dt);
-      currentT = targetT;
-      if (targetT >= duration) {
-        autoPlay = false;
-        manualLock = true;
-        updateToggleIcon();
-      }
-    } else if (!narrow.matches && !manualLock) {
+  function loop() {
+    if (!motion.matches) {
       targetT = scrollTime();
       currentT += (targetT - currentT) * 0.14;
       if (Math.abs(targetT - currentT) < 0.004) currentT = targetT;
-      updateToggleIcon();
     }
-    if (inView || autoPlay) draw(currentT);
+    if (inView) draw(currentT);
     requestAnimationFrame(loop);
   }
 
-  toggle.onclick = () => {
-    if (currentT >= duration - 0.05) {
-      currentT = targetT = 0;
-      autoPlay = true;
-      manualLock = true;
-    } else {
-      autoPlay = !autoPlay;
-      manualLock = true;
-    }
-    updateToggleIcon();
-  };
-
+  // Clicking a chapter smoothly scrolls to that beat on the track
+  const chapterTargets = [0.16, 0.44, 0.8];
   chapters.forEach((btn, i) => {
     btn.onclick = () => {
-      currentT = targetT = ranges[i][0] + 0.02;
-      autoPlay = true;
-      manualLock = true;
-      updateToggleIcon();
+      const top = track.getBoundingClientRect().top + window.scrollY;
+      const scrollable = Math.max(0, track.offsetHeight - window.innerHeight);
+      window.scrollTo({
+        top: top + scrollable * chapterTargets[i],
+        behavior: "smooth",
+      });
     };
   });
-
-  addEventListener(
-    "wheel",
-    () => {
-      if (autoPlay && !narrow.matches) {
-        autoPlay = false;
-        manualLock = true;
-        updateToggleIcon();
-      }
-    },
-    { passive: true },
-  );
 
   new IntersectionObserver(
     ([entry]) => {
       inView = entry.isIntersecting;
-      if (!inView && !autoPlay) {
-        // Release manualLock only when user scrolls back above the section so re-entering scrubs fresh
-        if (track.getBoundingClientRect().top > 0) manualLock = false;
-      }
-      if (inView && narrow.matches && currentT === 0 && !motion.matches) {
-        autoPlay = true;
-        updateToggleIcon();
-      }
+      if (inView) draw(currentT);
     },
-    { threshold: [0, 0.1] },
+    { threshold: [0, 0.05] },
   ).observe(track);
 
   draw(currentT);
-  updateToggleIcon();
   requestAnimationFrame(loop);
 }
 pdfWalkthrough();
@@ -629,7 +569,7 @@ function workflowAnimations() {
 }
 workflowAnimations();
 
-// 60fps Scroll-Driven + Play/Pause iPad Apple Pencil Live Ink Sync
+// Pure Scroll-Driven 60fps iPad Apple Pencil Live Ink Sync (with end-dwell leeway).
 function ipadLiveSync() {
   const track = document.querySelector("#ipad-track");
   const stage = document.querySelector("#ipad-demo");
@@ -638,48 +578,15 @@ function ipadLiveSync() {
   const s1 = [...stage.querySelectorAll(".s1")];
   const s2 = [...stage.querySelectorAll(".s2")];
   const s3 = [...stage.querySelectorAll(".s3")];
-  const progFill = document.querySelector("#ipad-prog-fill");
-  const hint = document.querySelector("#ipad-hint");
-  const toggle = document.querySelector("#ipad-toggle");
-  const icPlay = toggle.querySelector(".ic-play");
-  const icPause = toggle.querySelector(".ic-pause");
-  const icReplay = toggle.querySelector(".ic-replay");
-  const narrow = matchMedia("(max-width: 960px)");
 
   const clamp = (x) => Math.min(1, Math.max(0, x));
   const prog = (p, a, b) => clamp((p - a) / (b - a));
 
   let currentP = motion.matches ? 1 : 0;
   let targetP = currentP;
-  let autoPlay = false;
-  let manualLock = false;
   let inView = false;
-  let last = performance.now();
-
-  function updateIcons() {
-    const ended = currentP >= 0.995;
-    icReplay.hidden = !ended;
-    icPause.hidden = ended || !autoPlay;
-    icPlay.hidden = ended || autoPlay;
-    toggle.setAttribute(
-      "aria-label",
-      ended
-        ? "Replay iPad sync animation"
-        : autoPlay
-          ? "Pause animation"
-          : "Play animation",
-    );
-    hint.textContent = ended
-      ? "Replay"
-      : autoPlay
-        ? "Writing live…"
-        : narrow.matches
-          ? "Tap play"
-          : "Scroll or press play";
-  }
 
   function scrollP() {
-    if (narrow.matches) return targetP;
     const rect = track.getBoundingClientRect();
     const scrollable = track.offsetHeight - window.innerHeight;
     if (scrollable <= 0) return 0;
@@ -687,78 +594,36 @@ function ipadLiveSync() {
   }
 
   function render(p) {
-    const p1 = prog(p, 0.04, 0.38);
-    const p2 = prog(p, 0.38, 0.74);
-    const p3 = prog(p, 0.74, 0.86);
+    // Ink finishes by p = 0.78; final 22% gives breathing leeway to read the verified answer
+    const p1 = prog(p, 0.04, 0.32);
+    const p2 = prog(p, 0.32, 0.62);
+    const p3 = prog(p, 0.62, 0.74);
     s1.forEach((el) => (el.style.strokeDashoffset = (1200 * (1 - p1)).toFixed(1)));
     s2.forEach((el) => (el.style.strokeDashoffset = (1200 * (1 - p2)).toFixed(1)));
     s3.forEach((el) => (el.style.strokeDashoffset = (1200 * (1 - p3)).toFixed(1)));
 
-    stage.dataset.step = p >= 0.86 ? "3" : p >= 0.36 ? "2" : p >= 0.08 ? "1" : "";
-    progFill.style.transform = `scaleX(${p.toFixed(4)})`;
+    stage.dataset.step = p >= 0.74 ? "3" : p >= 0.32 ? "2" : p >= 0.06 ? "1" : "";
   }
 
-  function loop(now) {
-    const dt = Math.min(50, now - last) / 1000;
-    last = now;
-    if (autoPlay) {
-      targetP = clamp(targetP + dt / 5.4);
-      currentP = targetP;
-      if (targetP >= 1) {
-        autoPlay = false;
-        manualLock = true;
-        updateIcons();
-      }
-    } else if (!narrow.matches && !manualLock) {
+  function loop() {
+    if (!motion.matches) {
       targetP = scrollP();
       currentP += (targetP - currentP) * 0.14;
       if (Math.abs(targetP - currentP) < 0.0005) currentP = targetP;
-      updateIcons();
     }
-    if (inView || autoPlay) render(currentP);
+    if (inView) render(currentP);
     requestAnimationFrame(loop);
   }
-
-  toggle.onclick = () => {
-    if (currentP >= 0.995) {
-      currentP = targetP = 0;
-      autoPlay = true;
-      manualLock = true;
-    } else {
-      autoPlay = !autoPlay;
-      manualLock = true;
-    }
-    updateIcons();
-  };
-
-  addEventListener(
-    "wheel",
-    () => {
-      if (autoPlay && !narrow.matches) {
-        autoPlay = false;
-        manualLock = true;
-        updateIcons();
-      }
-    },
-    { passive: true },
-  );
 
   new IntersectionObserver(
     ([entry]) => {
       inView = entry.isIntersecting;
-      if (!inView && !autoPlay && track.getBoundingClientRect().top > 0) {
-        manualLock = false;
-      }
-      if (inView && narrow.matches && currentP === 0 && !motion.matches) {
-        autoPlay = true;
-        updateIcons();
-      }
+      if (inView) render(currentP);
     },
-    { threshold: [0, 0.1] },
+    { threshold: [0, 0.05] },
   ).observe(track);
 
   render(currentP);
-  updateIcons();
   requestAnimationFrame(loop);
 }
 ipadLiveSync();
@@ -816,7 +681,7 @@ const rerunCode = observeStepper(
 const codeRunBtn = document.querySelector("#code-run-btn");
 if (codeRunBtn && rerunCode) codeRunBtn.onclick = rerunCode;
 
-// Continuous 60fps Scroll-Driven + Play/Pause Void -> Dock -> Cmd+Tab Wave -> BOOM -> Constellation
+// Pure Scroll-Driven 60fps Void -> Dock -> Cmd+Tab Wave -> BOOM -> Constellation (with end-dwell leeway)
 function dunkMergeDemo() {
   const track = document.querySelector("#dunk-track");
   const root = document.querySelector("#dunk-demo");
@@ -832,19 +697,11 @@ function dunkMergeDemo() {
   const constellation = document.querySelector("#dunk-constellation");
   const sv = document.querySelector("#dunk-sv");
   const svDot = sv.querySelector(".sv-dot");
-  const progFill = document.querySelector("#dunk-prog-fill");
-  const hint = document.querySelector("#dunk-hint");
-  const toggle = document.querySelector("#dunk-toggle");
-  const icPlay = toggle.querySelector(".ic-play");
-  const icPause = toggle.querySelector(".ic-pause");
-  const icReplay = toggle.querySelector(".ic-replay");
 
   const apps = [...root.querySelectorAll(".dunk-app")];
   const faults = apps.map((a) => a.querySelector(".dunk-fault"));
   const dots = apps.map((a) => a.querySelector(".dunk-dot"));
-  const mobile = matchMedia("(max-width: 760px)");
 
-  // Exact void coordinates (cqw) & dock slot x (cqw)
   const spec = [
     { name: "Goodnotes", vx: -38, vy: -14, vr: -9, dx: -33.25 },
     { name: "Obsidian", vx: -19, vy: -18, vr: 6, dx: -23.75 },
@@ -868,41 +725,21 @@ function dunkMergeDemo() {
   const lerp = (a, b, t) => a + (b - a) * t;
 
   let currentP = motion.matches ? 1 : 0;
-  let targetP = motion.matches ? 1 : 0;
-  let autoPlay = false;
-  let manualLock = false;
-  let lastTime = performance.now();
+  let targetP = currentP;
   let lastStage = -1;
   let inView = false;
 
-  function updateIcons() {
-    const ended = currentP >= 0.995;
-    icReplay.hidden = !ended;
-    icPause.hidden = ended || !autoPlay;
-    icPlay.hidden = ended || autoPlay;
-    toggle.setAttribute(
-      "aria-label",
-      ended ? "Replay merge animation" : autoPlay ? "Pause animation" : "Play animation",
-    );
-    hint.textContent = ended
-      ? "Replay"
-      : autoPlay
-        ? "Playing…"
-        : mobile.matches
-          ? "Tap play"
-          : "Scroll or press play";
-  }
-
   function scrollProgress() {
-    if (mobile.matches) return targetP;
     const rect = track.getBoundingClientRect();
     const scrollable = track.offsetHeight - window.innerHeight;
     if (scrollable <= 0) return 0;
     return clamp(-rect.top / scrollable);
   }
 
-  function renderDunk(p, now) {
-    // Stage copy transitions
+  function renderDunk(rawP, now) {
+    // Main merge completes by rawP = 0.84; final 16% is dwell time on the Constellation finale
+    const p = clamp(rawP / 0.84);
+
     const stage = p < 0.28 ? 0 : p < 0.72 ? 1 : 2;
     if (stage !== lastStage) {
       lastStage = stage;
@@ -921,7 +758,6 @@ function dunkMergeDemo() {
       }
     }
 
-    // 1. macOS Dock shelf rise (0.14 -> 0.30) & collapse (0.66 -> 0.78)
     const dockIn = easeOut(prog(p, 0.14, 0.3));
     const dockCollapse = ease(prog(p, 0.66, 0.78));
     const impactBounce =
@@ -936,17 +772,13 @@ function dunkMergeDemo() {
     shelf.style.height = `${shelfH.toFixed(2)}cqw`;
     shelf.style.transform = `translate(-50%, calc(-50% + ${shelfY.toFixed(1)}px)) scale(${(lerp(0.94, 1, dockIn) * impactBounce).toFixed(3)})`;
 
-    // 2. Cmd+Tab HUD (0.36 -> 0.65)
     const hudIn = ease(prog(p, 0.36, 0.42));
     const hudOut = 1 - ease(prog(p, 0.61, 0.66));
-    const hudOp = hudIn * hudOut;
-    cmd.style.opacity = hudOp.toFixed(3);
+    cmd.style.opacity = (hudIn * hudOut).toFixed(3);
     cmd.style.transform = `translate(-50%, ${lerp(-8, 0, hudIn).toFixed(1)}px) scale(${lerp(0.95, 1, hudIn).toFixed(3)})`;
 
-    // Continuous liquid Gaussian dock wave across 0..7 during p in [0.38, 0.64]
     const waveT = prog(p, 0.38, 0.64);
     const waveActive = prog(p, 0.36, 0.41) * (1 - prog(p, 0.62, 0.66));
-    // Sweeps 0 -> 7 -> 1.5 smoothly
     const wavePos =
       waveT < 0.65
         ? lerp(0, 7, waveT / 0.65)
@@ -956,21 +788,15 @@ function dunkMergeDemo() {
       cmdText.textContent = spec[nearest].name;
     }
 
-    // 3. All 8 Real App Icons: continuous Void Float -> Parabolic Drop -> Dock Wave -> Collapse to 0
     const faultFade = 1 - ease(prog(p, 0.12, 0.22));
     const collapse = ease(prog(p, 0.66, 0.77));
 
     apps.forEach((el, i) => {
       const s = spec[i];
-      // Staggered smooth drop into Dock
       const dStart = 0.16 + i * 0.015;
       const drop = ease(prog(p, dStart, dStart + 0.17));
-
-      // Gentle levitation drift in the void, smoothly damped to 0 as drop progresses
       const driftY = Math.sin(now / 1150 + i * 0.95) * 0.85 * (1 - drop);
       const driftR = Math.cos(now / 1400 + i * 0.7) * 1.6 * (1 - drop);
-
-      // Parabolic arc lift mid-drop so icons fall gracefully
       const arc = Math.sin(drop * Math.PI) * -2.2;
 
       let x = lerp(s.vx, s.dx, drop);
@@ -978,7 +804,6 @@ function dunkMergeDemo() {
       let rot = lerp(s.vr + driftR, 0, drop);
       let scale = 1;
 
-      // Liquid macOS Dock Gaussian magnification
       if (waveActive > 0.001) {
         const dist = i - wavePos;
         const bell = Math.exp(-(dist * dist) * 1.15) * waveActive;
@@ -989,7 +814,6 @@ function dunkMergeDemo() {
         el.style.zIndex = "3";
       }
 
-      // Collapse inward to center (0, 0)
       if (collapse > 0) {
         x = lerp(x, 0, collapse);
         y = lerp(y, 0, collapse);
@@ -999,7 +823,6 @@ function dunkMergeDemo() {
       const opacity = 1 - prog(p, 0.72, 0.78);
       el.style.transform = `translate(${x.toFixed(2)}cqw, ${y.toFixed(2)}cqw) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
       el.style.opacity = opacity.toFixed(3);
-
       faults[i].style.opacity = faultFade.toFixed(3);
       dots[i].style.opacity = (
         prog(drop, 0.75, 1) *
@@ -1007,7 +830,6 @@ function dunkMergeDemo() {
       ).toFixed(3);
     });
 
-    // 4. BOOM Shockwave rings (0.75 -> 0.92)
     const shock1 = prog(p, 0.75, 0.91);
     const shock2 = prog(p, 0.78, 0.95);
     r1.style.opacity = (Math.sin(shock1 * Math.PI) * 0.65).toFixed(3);
@@ -1015,88 +837,36 @@ function dunkMergeDemo() {
     r2.style.opacity = (Math.sin(shock2 * Math.PI) * 0.55).toFixed(3);
     r2.style.transform = `scale(${lerp(0.65, 3.6, easeOut(shock2)).toFixed(3)})`;
 
-    // 5. Studyversal Icon spring reveal (0.75 -> 0.85)
     const svP = prog(p, 0.75, 0.85);
     sv.style.opacity = clamp(svP * 2.4).toFixed(3);
     sv.style.transform = `scale(${(svP > 0 ? lerp(0.35, 1, easeBack(svP)) : 0.35).toFixed(3)})`;
     svDot.style.opacity = prog(p, 0.81, 0.88).toFixed(3);
 
-    // 6. Act 5 Finale: Constellation + subtle returning real app icons (0.83 -> 0.96)
     const constP = easeOut(prog(p, 0.83, 0.96));
     constellation.style.opacity = constP.toFixed(3);
     constellation.style.transform = `translateY(${lerp(-10, 0, constP).toFixed(1)}px)`;
     root.dataset.flow = constP > 0.5 ? "on" : "";
-
-    progFill.style.transform = `scaleX(${p.toFixed(4)})`;
   }
 
   function loop(now) {
-    const dt = Math.min(50, now - lastTime) / 1000;
-    lastTime = now;
-
-    if (autoPlay) {
-      targetP = clamp(targetP + dt / 7.4);
-      currentP = targetP;
-      if (targetP >= 1) {
-        autoPlay = false;
-        manualLock = true;
-        updateIcons();
-      }
-    } else if (!mobile.matches && !manualLock) {
+    if (!motion.matches) {
       targetP = scrollProgress();
-      // Silky Apple-style inertia damping
       currentP += (targetP - currentP) * 0.14;
       if (Math.abs(targetP - currentP) < 0.0004) currentP = targetP;
-      updateIcons();
     }
-
-    if (inView || autoPlay) {
-      renderDunk(currentP, now);
-    }
+    if (inView) renderDunk(currentP, now);
     requestAnimationFrame(loop);
   }
-
-  toggle.onclick = () => {
-    if (currentP >= 0.995) {
-      currentP = targetP = 0;
-      autoPlay = true;
-      manualLock = true;
-    } else {
-      autoPlay = !autoPlay;
-      manualLock = true;
-    }
-    updateIcons();
-  };
-
-  // Manual scroll pauses autoPlay without snapping back
-  addEventListener(
-    "wheel",
-    () => {
-      if (autoPlay && !mobile.matches) {
-        autoPlay = false;
-        manualLock = true;
-        updateIcons();
-      }
-    },
-    { passive: true },
-  );
 
   new IntersectionObserver(
     ([entry]) => {
       inView = entry.isIntersecting;
-      if (!inView && !autoPlay && track.getBoundingClientRect().top > 0) {
-        manualLock = false;
-      }
-      if (inView && mobile.matches && currentP === 0 && !motion.matches) {
-        autoPlay = true;
-        updateIcons();
-      }
+      if (inView) renderDunk(currentP, performance.now());
     },
-    { threshold: [0, 0.1] },
+    { threshold: [0, 0.05] },
   ).observe(track);
 
   renderDunk(currentP, performance.now());
-  updateIcons();
   requestAnimationFrame(loop);
 }
 dunkMergeDemo();
@@ -1111,8 +881,8 @@ function finaleWheelDemo() {
   const counter = document.querySelector("#fin-counter");
   const rails = document.querySelector("#fin-rails");
   const wheel = document.querySelector("#fin-wheel");
-  const r1 = document.querySelector("#fin-r1");
-  const r2 = document.querySelector("#fin-r2");
+  const glow = document.querySelector("#fin-glow");
+  const gloss = document.querySelector("#fin-gloss");
   const cta = document.querySelector("#fin-cta");
   const mobile = matchMedia("(max-width: 760px)");
 
@@ -1270,28 +1040,28 @@ function finaleWheelDemo() {
   }
 
   function render(p) {
-    // Phase 1 (0.00 -> 0.58): 100-feature 3D drum spin
-    // First 20 features get generous readable travel (0.00 -> 0.28), then 21..100 rocket into hyper-speed (0.28 -> 0.58)!
+    // Phase 1 (0.00 -> 0.46): 100-feature 3D drum spin
+    // First 20 features get generous readable travel (0.00 -> 0.22), then 21..100 rocket into hyper-speed (0.22 -> 0.46)!
     let spinIndex;
-    if (p <= 0.28) {
-      spinIndex = prog(p, 0, 0.28) * 19;
+    if (p <= 0.22) {
+      spinIndex = prog(p, 0, 0.22) * 19;
     } else {
-      const fast = prog(p, 0.28, 0.58);
+      const fast = prog(p, 0.22, 0.46);
       spinIndex = 19 + Math.pow(fast, 1.45) * (count - 20);
     }
     const activeNum = Math.min(count, Math.floor(spinIndex) + 1);
     counter.textContent = `${String(activeNum).padStart(3, "0")} / ${count}`;
 
-    // Phase 2: Radial 3D explosion (0.58 -> 0.72)
-    const explode = easeOut(prog(p, 0.58, 0.72));
-    // Phase 3: Violent implosion into center (0.73 -> 0.86)
-    const implode = easeIn(prog(p, 0.73, 0.86));
+    // Phase 2: Radial 3D explosion (0.46 -> 0.59)
+    const explode = easeOut(prog(p, 0.46, 0.59));
+    // Phase 3: Violent implosion into center (0.60 -> 0.72)
+    const implode = easeIn(prog(p, 0.6, 0.72));
 
-    const headOp = 1 - prog(p, 0.56, 0.64);
+    const headOp = 1 - prog(p, 0.44, 0.52);
     head.style.opacity = headOp.toFixed(3);
     head.style.transform = `translateY(${lerp(0, -14, 1 - headOp).toFixed(1)}px)`;
-    rails.style.opacity = (1 - prog(p, 0.56, 0.62)).toFixed(3);
-    rails.style.transform = `translate(-50%, -50%) scaleX(${lerp(1, 1.35, prog(p, 0.56, 0.62)).toFixed(3)})`;
+    rails.style.opacity = (1 - prog(p, 0.44, 0.5)).toFixed(3);
+    rails.style.transform = `translate(-50%, -50%) scaleX(${lerp(1, 1.35, prog(p, 0.44, 0.5)).toFixed(3)})`;
 
     const radius = mobile.matches ? 150 : 215;
     const spreadScale = mobile.matches ? 0.42 : 1;
@@ -1328,26 +1098,31 @@ function finaleWheelDemo() {
         const z = lerp(b.ez * explode, 0, implode);
         const rot = lerp(b.er * explode, 0, implode);
         const sc = lerp(0.72 + 0.14 * explode, 0.1, implode);
-        const op = (1 - prog(p, 0.82, 0.87)) * clamp(explode * 2.5);
+        const op = (1 - prog(p, 0.68, 0.73)) * clamp(explode * 2.5);
         el.style.opacity = op.toFixed(3);
         el.style.borderColor = "rgba(255, 255, 255, 0.22)";
         el.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), ${z.toFixed(1)}px) rotate(${rot.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
       }
     });
 
-    // Dual shockwave burst on implosion impact (0.84 -> 0.98)
-    const s1 = prog(p, 0.84, 0.97);
-    const s2 = prog(p, 0.86, 1.0);
-    r1.style.opacity = (Math.sin(s1 * Math.PI) * 0.65).toFixed(3);
-    r1.style.transform = `scale(${lerp(0.6, 4.2, easeOut(s1)).toFixed(3)})`;
-    r2.style.opacity = (Math.sin(s2 * Math.PI) * 0.55).toFixed(3);
-    r2.style.transform = `scale(${lerp(0.6, 4.6, easeOut(s2)).toFixed(3)})`;
+    // Phase 4 (0.71 -> 0.80): Studyversal Apple-gloss Icon + Download CTA reveal
+    // Phase 5 (0.80 -> 1.00): Dwell leeway — icon stays pinned while its white back-glow blooms & gloss sheen glides across!
+    const ctaP = prog(p, 0.71, 0.81);
+    const dwell = prog(p, 0.78, 1.0);
 
-    // Final Studyversal Logo + Download CTA spring reveal (0.85 -> 0.95)
-    const ctaP = prog(p, 0.85, 0.95);
     cta.style.opacity = clamp(ctaP * 2.2).toFixed(3);
-    cta.style.transform = `scale(${(ctaP > 0 ? lerp(0.68, 1, easeBack(ctaP)) : 0.68).toFixed(3)})`;
+    cta.style.transform = `scale(${(ctaP > 0 ? lerp(0.72, 1, easeBack(ctaP)) : 0.72).toFixed(3)})`;
     cta.classList.toggle("ready", ctaP > 0.5);
+
+    const glowIn = easeOut(prog(p, 0.7, 0.82));
+    const glowBloom = Math.sin(dwell * Math.PI);
+    glow.style.opacity = (glowIn * (0.68 + 0.32 * glowBloom)).toFixed(3);
+    glow.style.transform = `scale(${(0.85 + 0.25 * glowIn + 0.22 * glowBloom).toFixed(3)})`;
+
+    // Travelling Apple-style specular gloss sweep across the icon during the dwell scroll
+    const sheen = prog(p, 0.8, 0.96);
+    gloss.style.opacity = (Math.sin(sheen * Math.PI) * 0.9).toFixed(3);
+    gloss.style.transform = `rotate(22deg) translateX(${lerp(-20, 320, sheen).toFixed(1)}%)`;
   }
 
   function loop() {

@@ -40,8 +40,8 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="landing.css?v=57608dbaf6" />
-    <script defer src="landing.js?v=0330b9c003"></script>
+    <link rel="stylesheet" href="landing.css?v=4f8038e450" />
+    <script defer src="landing.js?v=93d53961d2"></script>
   </head>
   <body>
     <svg style="display: none" aria-hidden="true">
@@ -415,39 +415,6 @@
               </div>
             </div>
 
-            <div class="dunk-controls">
-              <button
-                class="stage-control"
-                id="dunk-toggle"
-                aria-label="Play animation"
-              >
-                <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M7 4.5v15l12.5-7.5z" />
-                </svg>
-                <svg
-                  class="ic-pause"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  hidden
-                >
-                  <rect x="6" y="4" width="4" height="16" rx="1" />
-                  <rect x="14" y="4" width="4" height="16" rx="1" />
-                </svg>
-                <svg
-                  class="ic-replay"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  hidden
-                >
-                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-                  <path d="M3 3v5h5" />
-                </svg>
-              </button>
-              <div class="dunk-prog" aria-hidden="true">
-                <i id="dunk-prog-fill"></i>
-              </div>
-              <span class="dunk-hint" id="dunk-hint">Scroll or press play</span>
-            </div>
           </div>
         </div>
       </section>
@@ -827,23 +794,6 @@
             </div>
           </div>
           <div class="demo-foot">
-            <button
-              class="stage-control"
-              id="demo-toggle"
-              aria-label="Pause walkthrough"
-            >
-              <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="6" y="4" width="4" height="16" rx="1" />
-                <rect x="14" y="4" width="4" height="16" rx="1" />
-              </svg>
-              <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true" hidden>
-                <path d="M7 4.5v15l12.5-7.5z" />
-              </svg>
-              <svg class="ic-replay" viewBox="0 0 24 24" aria-hidden="true" hidden>
-                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-                <path d="M3 3v5h5" />
-              </svg>
-            </button>
             <p id="description">Draw a box around the diagram.</p>
           </div>
         </div>
@@ -1387,34 +1337,6 @@
           </div>
         </div>
 
-        <div class="dunk-controls">
-          <button
-            class="stage-control"
-            id="ipad-toggle"
-            aria-label="Play iPad sync animation"
-          >
-            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M7 4.5v15l12.5-7.5z" />
-            </svg>
-            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true" hidden>
-              <rect x="6" y="4" width="4" height="16" rx="1" />
-              <rect x="14" y="4" width="4" height="16" rx="1" />
-            </svg>
-            <svg
-              class="ic-replay"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-              hidden
-            >
-              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-              <path d="M3 3v5h5" />
-            </svg>
-          </button>
-          <div class="dunk-prog" aria-hidden="true">
-            <i id="ipad-prog-fill"></i>
-          </div>
-          <span class="dunk-hint" id="ipad-hint">Scroll or press play</span>
-        </div>
           </div>
         </div>
       </section>
@@ -1614,15 +1536,19 @@
             <!-- 3D Scroll Wheel + Explosion Arena -->
             <div class="fin-arena" id="fin-arena">
               <div class="fin-rails" id="fin-rails" aria-hidden="true"></div>
-              <div class="fin-shock r1" id="fin-r1" aria-hidden="true"></div>
-              <div class="fin-shock r2" id="fin-r2" aria-hidden="true"></div>
 
-              <!-- 100 Features populated & driven at 60fps in landing.js?v=0330b9c003 -->
+              <!-- 100 Features populated & driven at 60fps in landing.js?v=93d53961d2 -->
               <div class="fin-wheel" id="fin-wheel" aria-hidden="true"></div>
 
               <!-- Final Compressed Reveal: Logo + Download CTA -->
               <div class="fin-cta" id="fin-cta">
-                <img class="fin-logo" src="studyversal.png" alt="" />
+                <div class="fin-logo-stage">
+                  <div class="fin-glow" id="fin-glow" aria-hidden="true"></div>
+                  <div class="fin-logo-wrap" id="fin-logo-wrap">
+                    <img class="fin-logo" src="studyversal.png" alt="" />
+                    <span class="fin-gloss" id="fin-gloss" aria-hidden="true"></span>
+                  </div>
+                </div>
                 <h2>Get Studyversal</h2>
                 <p class="end-sub">
                   Stop reading about it. Open your next lecture in it.

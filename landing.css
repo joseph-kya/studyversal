@@ -1835,7 +1835,7 @@ dialog pre:not([hidden]) ~ a {
 }
 .ipad-track {
   position: relative;
-  height: 220vh;
+  height: 250vh;
 }
 .ipad-sticky {
   position: sticky;
@@ -2456,19 +2456,17 @@ dialog pre:not([hidden]) ~ a {
 
 @media (max-width: 960px) {
   .ipad-track {
-    height: auto;
+    height: 210vh;
   }
   .ipad-sticky {
-    position: relative;
-    top: 0;
-    height: auto;
-    min-height: 0;
-    max-height: none;
-    padding: 72px 0;
+    top: 68px;
+    height: calc(100svh - 68px);
+    min-height: 580px;
+    padding: 18px 0;
   }
   .ipad-stage {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 14px;
     max-width: 580px;
     margin: auto;
   }
@@ -2508,7 +2506,7 @@ dialog pre:not([hidden]) ~ a {
 }
 .finale-track {
   position: relative;
-  height: 360vh;
+  height: 410vh;
 }
 .finale-sticky {
   position: sticky;
@@ -2628,9 +2626,85 @@ dialog pre:not([hidden]) ~ a {
 .fin-cta.ready {
   pointer-events: auto;
 }
+/* Luminous white glow + Apple-style glass gloss on the Studyversal icon */
+.fin-logo-stage {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  margin-bottom: 20px;
+  display: grid;
+  place-items: center;
+}
+.fin-glow {
+  position: absolute;
+  inset: -44px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.14) 34%,
+    rgba(255, 255, 255, 0.03) 62%,
+    transparent 76%
+  );
+  filter: blur(18px);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.fin-logo-wrap {
+  position: relative;
+  width: 106px;
+  height: 106px;
+  border-radius: 26px;
+  background: #141418;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 56px rgba(0, 0, 0, 0.85),
+    0 0 36px rgba(255, 255, 255, 0.14);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
 .fin-logo {
-  width: 96px;
-  margin-bottom: 14px;
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+}
+/* Apple-style upper-arc glass gloss + travelling sheen */
+.fin-logo-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    142deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.08) 34%,
+    rgba(255, 255, 255, 0) 48%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+.fin-gloss {
+  position: absolute;
+  top: -30%;
+  left: -65%;
+  width: 55%;
+  height: 165%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.36),
+    transparent
+  );
+  transform: rotate(22deg) translateX(0%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  will-change: transform, opacity;
 }
 .fin-cta h2 {
   font-size: clamp(44px, 5.2vw, 76px);
@@ -2837,7 +2911,7 @@ dialog pre:not([hidden]) ~ a {
 }
 .dunk-track {
   position: relative;
-  height: 290vh;
+  height: 320vh;
 }
 .dunk-void {
   position: sticky;
@@ -3180,14 +3254,13 @@ dialog pre:not([hidden]) ~ a {
 
 @media (max-width: 760px) {
   .dunk-track {
-    height: auto;
+    height: 240vh;
   }
   .dunk-void {
-    position: relative;
-    top: 0;
-    height: auto;
-    min-height: 0;
-    padding: 56px 0 64px;
+    top: 68px;
+    height: calc(100svh - 68px);
+    min-height: 500px;
+    padding: 20px 0;
   }
   .dunk-arena {
     aspect-ratio: 420 / 260;
@@ -3207,7 +3280,7 @@ dialog pre:not([hidden]) ~ a {
 }
 .lesson-track {
   position: relative;
-  height: 245vh;
+  height: 270vh;
 }
 .lesson {
   position: sticky;
@@ -3882,17 +3955,15 @@ dialog pre:not([hidden]) ~ a {
 }
 @media (max-width: 900px) {
   .lesson-track {
-    height: auto;
+    height: 220vh;
   }
   .lesson {
-    position: relative;
-    top: 0;
-    height: auto;
-    min-height: 0;
-    max-height: none;
+    top: 68px;
+    height: calc(100svh - 68px);
+    min-height: 540px;
     grid-template-columns: 1fr;
-    gap: 24px;
-    padding: 64px 0;
+    gap: 18px;
+    padding: 18px 0;
     max-width: 710px;
     text-align: center;
     scroll-margin-top: -28px;
