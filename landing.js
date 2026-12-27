@@ -545,7 +545,7 @@ function workflowAnimations() {
         stage.dataset.step = "2";
         fcQ.innerHTML = "What is the period of a mass on a spring?";
         fcA.innerHTML =
-          "<em>T = 2π√(m/k)</em> — it depends on mass and spring stiffness.";
+          "<em>T = 2π√(m/k)</em>. It depends on mass and spring stiffness.";
         fcLeft.textContent = "1 left";
       });
       at(4400, () => (stage.dataset.revealed = "yes"));
@@ -596,7 +596,7 @@ function workflowAnimations() {
           : "What is the period of a mass on a spring?";
         fcA.innerHTML = isSecond
           ? "The force points <strong>back to equilibrium</strong>, against the displacement."
-          : "<em>T = 2π√(m/k)</em> — it depends on mass and spring stiffness.";
+          : "<em>T = 2π√(m/k)</em>. It depends on mass and spring stiffness.";
         fcLeft.textContent = isSecond ? "2 left" : "1 left";
       };
     });
@@ -909,7 +909,7 @@ function dunkMergeDemo() {
       if (stage === 0) {
         title.textContent = "Eight apps just to study one lecture.";
         sub.textContent =
-          "Slides, notes, iPad ink, AI chats, and flashcards — trapped in eight separate windows.";
+          "Slides, notes, iPad ink, AI chats, and flashcards, all trapped in eight separate windows.";
       } else if (stage === 1) {
         title.textContent = "Stop ⌘Tab-ing through your degree.";
         sub.textContent =
@@ -917,7 +917,7 @@ function dunkMergeDemo() {
       } else {
         title.textContent = "Everything. One app.";
         sub.textContent =
-          "Your slides, notes, Apple Pencil, flashcards, Moodle, and AI — finally talking to each other.";
+          "Your slides, notes, Apple Pencil, flashcards, Moodle, and AI, finally talking to each other.";
       }
     }
 
