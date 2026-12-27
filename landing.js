@@ -909,15 +909,15 @@ function dunkMergeDemo() {
       if (stage === 0) {
         title.textContent = "Eight apps just to study one lecture.";
         sub.textContent =
-          "Slides, notes, handwriting, AI, flashcards, and Moodle — scattered across eight windows.";
+          "Slides, notes, iPad ink, AI chats, and flashcards — trapped in eight separate windows.";
       } else if (stage === 1) {
         title.textContent = "Stop ⌘Tab-ing through your degree.";
         sub.textContent =
-          "Every lecture turns into an eight-window juggling act.";
+          "Every lecture shouldn’t feel like a full-time file-management job.";
       } else {
         title.textContent = "Everything. One app.";
         sub.textContent =
-          "Notes, slides, iPad handwriting, flashcards, Moodle, and your AI — finally wired together.";
+          "Your slides, notes, Apple Pencil, flashcards, Moodle, and AI — finally talking to each other.";
       }
     }
 
