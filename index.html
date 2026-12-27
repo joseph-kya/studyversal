@@ -1,0 +1,1583 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Studyversal — Study with the AI you already pay for</title>
+    <meta
+      name="description"
+      content="Use Claude Code, Codex or Antigravity to turn lecture slides into flashcards and past exams into fresh practice."
+    />
+    <meta name="theme-color" content="#030304" />
+    <link rel="canonical" href="https://joseph-kya.github.io/studyversal/" />
+    <meta
+      property="og:url"
+      content="https://joseph-kya.github.io/studyversal/"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Studyversal — Study with the AI you already pay for"
+    />
+    <meta
+      property="og:description"
+      content="Turn your professor’s slides into flashcards and last year’s exam into a fresh practice test with Claude Code, Codex or Antigravity."
+    />
+    <meta
+      property="og:image"
+      content="https://joseph-kya.github.io/studyversal/share.png?v=b0d4e56f99"
+    />
+    <meta
+      property="og:image:alt"
+      content="Studyversal showing physics notes on a Mac and a spring flashcard on an iPhone"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="studyversal.png" />
+    <link
+      rel="preload"
+      href="inter.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="landing.css?v=198a32c197" />
+    <script defer src="landing.js?v=30bd3b2702"></script>
+  </head>
+  <body>
+    <svg style="display: none" aria-hidden="true">
+      <symbol id="apple" viewBox="0 0 24 24">
+        <path
+          d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"
+        />
+      </symbol>
+      <symbol id="appstore" viewBox="0 0 24 24">
+        <path
+          d="M8.8086 14.9194l6.1107-11.0368c.0837-.1513.1682-.302.2437-.4584.0685-.142.1267-.2854.1646-.4403.0803-.3259.0588-.6656-.066-.9767-.1238-.3095-.3417-.5678-.6201-.7355a1.4175 1.4175 0 0 0-.921-.1924c-.3207.043-.6135.1935-.8443.4288-.1094.1118-.1996.2361-.2832.369-.092.1463-.175.2979-.259.4492l-.3864.6979-.3865-.6979c-.0837-.1515-.1667-.303-.2587-.4492-.0837-.1329-.1739-.2572-.2835-.369-.2305-.2353-.5233-.3857-.844-.429a1.4181 1.4181 0 0 0-.921.1926c-.2784.1677-.4964.426-.6203.7355-.1246.311-.1461.6508-.066.9767.038.155.0962.2984.1648.4403.0753.1564.1598.307.2437.4584l1.248 2.2543-4.8625 8.7825H2.0295c-.1676 0-.3351-.0007-.5026.0092-.1522.009-.3004.0284-.448.0714-.3108.0906-.5822.2798-.7783.548-.195.2665-.3006.5929-.3006.9279 0 .3352.1057.6612.3006.9277.196.2683.4675.4575.7782.548.1477.043.296.0623.4481.0715.1675.01.335.009.5026.009h13.0974c.0171-.0357.059-.1294.1-.2697.415-1.4151-.6156-2.843-2.0347-2.843zM3.113 18.5418l-.7922 1.5008c-.0818.1553-.1644.31-.2384.4705-.067.1458-.124.293-.1611.452-.0785.3346-.0576.6834.0645 1.0029.1212.3175.3346.583.607.7549.2727.172.5891.2416.9013.1975.3139-.044.6005-.1986.8263-.4402.1072-.1148.1954-.2424.2772-.3787.0902-.1503.1714-.3059.2535-.4612L6 19.4636c-.0896-.149-.9473-1.4704-2.887-.9218m20.5861-3.0056a1.4707 1.4707 0 0 0-.779-.5407c-.1476-.0425-.2961-.0616-.4483-.0705-.1678-.0099-.3352-.0091-.503-.0091H18.648l-4.3891-7.817c-.6655.7005-.9632 1.485-1.0773 2.1976-.1655 1.0333.0367 2.0934.546 3.0004l5.2741 9.3933c.084.1494.167.299.2591.4435.0837.131.1739.2537.2836.364.231.2323.5238.3809.8449.4232.3192.0424.643-.0244.9217-.1899.2784-.1653.4968-.4204.621-.7257.1246-.3072.146-.6425.0658-.9641-.0381-.1529-.0962-.2945-.165-.4346-.0753-.1543-.1598-.303-.2438-.4524l-1.216-2.1662h1.596c.1677 0 .3351.0009.5029-.009.1522-.009.3007-.028.4483-.0705a1.4707 1.4707 0 0 0 .779-.5407A1.5386 1.5386 0 0 0 24 16.452a1.539 1.539 0 0 0-.3009-.9158Z"
+        />
+      </symbol>
+      <symbol id="arrow-up-right" viewBox="0 0 24 24">
+        <path d="M7 7h10v10" />
+        <path d="M7 17 17 7" />
+      </symbol>
+
+      <symbol id="battery-full" viewBox="0 0 24 24">
+        <path d="M10 10v4" />
+        <path d="M14 10v4" />
+        <path d="M22 14v-4" />
+        <path d="M6 10v4" />
+        <rect x="2" y="6" width="16" height="12" rx="2" />
+      </symbol>
+
+      <symbol id="android" viewBox="0 0 24 24">
+        <path
+          d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"
+        />
+      </symbol>
+
+      <symbol id="wifi" viewBox="0 0 24 24">
+        <path d="M12 20h.01" />
+        <path d="M2 8.82a15 15 0 0 1 20 0" />
+        <path d="M5 12.859a10 10 0 0 1 14 0" />
+        <path d="M8.5 16.429a5 5 0 0 1 7 0" />
+      </symbol>
+
+      <symbol id="x" viewBox="0 0 24 24">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </symbol>
+    </svg>
+    <header>
+      <nav class="wrap">
+        <a class="brand" href="#home"
+          ><img src="studyversal.png" alt="" />Studyversal</a
+        >
+        <a class="wide" href="#features">How it works</a>
+        <a class="wide" href="#ipad">iPad</a>
+        <a class="wide" href="#more">Features</a>
+        <a class="wide" href="#faq">FAQ</a>
+        <a class="small" href="#download"
+          >Download
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+        ></a>
+      </nav>
+    </header>
+    <main id="home">
+      <section class="hero wrap">
+        <div class="intro">
+          <h1>Study with the<br />AI you already<br />pay for.</h1>
+          <p>
+            Ask about a diagram in your slides, turn the lecture into flashcards
+            and practise with a fresh version of last year’s exam.
+          </p>
+          <div class="downloads">
+            <div class="actions">
+              <button class="primary" data-install="mac">
+                <svg class="icon solid" aria-hidden="true">
+                  <use href="#apple" /></svg
+                >Download for Mac
+              </button>
+              <button class="secondary" data-install="ios">
+                <svg class="icon solid" aria-hidden="true">
+                  <use href="#appstore" /></svg
+                >iOS app
+              </button>
+            </div>
+            <small class="upcoming"
+              ><span>Coming soon</span
+              ><span
+                ><svg class="icon solid" viewBox="0 0 20 20" aria-hidden="true">
+                  <path
+                    d="M1 1h8.2v8.2H1zm9.8 0H19v8.2h-8.2zM1 10.8h8.2V19H1zm9.8 0H19V19h-8.2z"
+                  /></svg
+                >Windows</span
+              ><span
+                ><svg class="icon solid" aria-hidden="true">
+                  <use href="#android" /></svg
+                >Android</span
+              ></small
+            >
+          </div>
+        </div>
+        <div class="scene">
+          <img
+            class="desktop"
+            src="screens/note.png"
+            width="1840"
+            height="1360"
+            alt="Oscillations lecture notes in Studyversal for Mac"
+          />
+          <div class="prompt" aria-hidden="true">
+            <div>
+              Make flashcards from <span>@Oscillations</span>.<br />Focus on the
+              formulas.
+            </div>
+            <div class="sender">
+              <img alt="" src="claude.svg" />Claude Code
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="m6 9 6 6 6-6" /></svg
+              ><i
+                ><svg class="icon" viewBox="0 0 24 24">
+                  <path d="M12 19V5m-6 6 6-6 6 6" /></svg
+              ></i>
+            </div>
+          </div>
+          <div class="phone">
+            <div class="status">
+              9:41 <i></i
+              ><svg class="icon wifi" aria-hidden="true">
+                <use href="#wifi" />
+              </svg>
+              <svg class="icon battery-full" aria-hidden="true">
+                <use href="#battery-full" />
+              </svg>
+            </div>
+            <div class="deck" aria-hidden="true">
+              <span>×</span><i></i><small>2</small><span>↶</span
+              ><span>•••</span>
+            </div>
+            <div class="mobile-card" aria-live="polite">
+              <small>Physics</small>
+              <div class="front">
+                What does the minus sign in <em>F = −kx</em> mean?
+              </div>
+              <div class="back">
+                The force points <strong>back to equilibrium</strong>, against
+                the displacement.
+              </div>
+            </div>
+            <div class="mobile-actions">
+              <button class="answer" hidden>Show answer</button>
+              <div
+                class="ratings"
+                role="group"
+                aria-label="Rate this sample card"
+              >
+                <button>Again<small>1 min</small></button
+                ><button>Hard<small>6 min</small></button
+                ><button>Good<small>10 min</small></button
+                ><button>Easy<small>8 days</small></button>
+              </div>
+            </div>
+            <div class="handle"></div>
+          </div>
+        </div>
+      </section>
+      <section class="tour wrap">
+        <div class="providers">
+          <a href="https://claude.com/product/claude-code"
+            ><span class="slot"
+              ><span class="tile"><img src="claude.svg" alt="" /></span></span
+            >Claude Code</a
+          ><a href="https://developers.openai.com/codex"
+            ><span class="slot"
+              ><span class="tile"><img src="openai.svg" alt="" /></span></span
+            >Codex</a
+          ><a href="https://antigravity.google"
+            ><span class="slot"
+              ><span class="tile"
+                ><img src="antigravity.svg" alt="" /></span></span
+            >Antigravity</a
+          >
+        </div>
+
+        <p class="explain">
+          Studyversal is free while it is in beta. Connect the AI app you already
+          use on your computer.
+        </p>
+      </section>
+
+      <section class="dunk-section" id="replace">
+        <div class="dunk-track" id="dunk-track">
+          <div
+            class="dunk-void wrap"
+            id="dunk-demo"
+            role="region"
+            aria-label="Scroll-driven animation showing eight separate study apps merging into Studyversal"
+          >
+            <div class="dunk-copy" aria-live="polite">
+              <h2 id="dunk-title">Eight apps just to study one lecture.</h2>
+              <p id="dunk-sub">
+                Slides, notes, handwriting, AI, flashcards, and Moodle —
+                scattered across eight windows.
+              </p>
+            </div>
+
+            <div class="dunk-arena" id="dunk-arena">
+              <div class="dunk-cmd" id="dunk-cmd" aria-hidden="true">
+                <kbd>⌘</kbd><kbd>Tab</kbd>
+                <span id="dunk-cmd-text">Goodnotes</span>
+              </div>
+
+              <div class="dunk-shock r1" id="dunk-r1" aria-hidden="true"></div>
+              <div class="dunk-shock r2" id="dunk-r2" aria-hidden="true"></div>
+
+              <!-- Act 5 Finale: Constellation traces + subtle returning real app icons -->
+              <div
+                class="dunk-constellation"
+                id="dunk-constellation"
+                aria-hidden="true"
+              >
+                <div class="dc-caps">
+                  <div class="dc-cap">
+                    <span class="dc-mini"
+                      ><img src="icons/goodnotes.jpg" alt=""
+                    /></span>
+                    <span>Handwriting</span>
+                  </div>
+                  <div class="dc-cap">
+                    <span class="dc-mini"
+                      ><img src="icons/obsidian.jpg" alt=""
+                    /></span>
+                    <span>Notes</span>
+                  </div>
+                  <div class="dc-cap">
+                    <span class="dc-mini"
+                      ><img src="icons/chatgpt.jpg" alt=""
+                    /></span>
+                    <span>Chat</span>
+                  </div>
+                  <div class="dc-cap">
+                    <span class="dc-mini"
+                      ><img src="icons/claude.jpg" alt=""
+                    /></span>
+                    <span>Reasoning</span>
+                  </div>
+                  <div class="dc-cap">
+                    <span class="dc-mini"
+                      ><img src="icons/gemini.jpg" alt=""
+                    /></span>
+                    <span>Search</span>
+                  </div>
+                  <div class="dc-cap">
+                    <span class="dc-mini"
+                      ><img src="icons/anki.jpg" alt=""
+                    /></span>
+                    <span>FSRS</span>
+                  </div>
+                  <div class="dc-cap">
+                    <span class="dc-mini"
+                      ><img src="icons/gdrive.jpg" alt=""
+                    /></span>
+                    <span>Drive</span>
+                  </div>
+                  <div class="dc-cap">
+                    <span class="dc-mini"
+                      ><img src="icons/moodle.jpg" alt=""
+                    /></span>
+                    <span>Moodle</span>
+                  </div>
+                </div>
+                <svg
+                  class="dc-svg"
+                  viewBox="0 0 960 190"
+                  preserveAspectRatio="none"
+                >
+                  <path class="dc-line" d="M60 4 C60 116, 480 68, 480 186" />
+                  <path class="dc-line" d="M180 4 C180 110, 480 74, 480 186" />
+                  <path class="dc-line" d="M300 4 C300 102, 480 82, 480 186" />
+                  <path class="dc-line" d="M420 4 C420 92, 480 94, 480 186" />
+                  <path class="dc-line" d="M540 4 C540 92, 480 94, 480 186" />
+                  <path class="dc-line" d="M660 4 C660 102, 480 82, 480 186" />
+                  <path class="dc-line" d="M780 4 C780 110, 480 74, 480 186" />
+                  <path class="dc-line" d="M900 4 C900 116, 480 68, 480 186" />
+
+                  <path class="dc-flow f1" d="M60 4 C60 116, 480 68, 480 186" />
+                  <path class="dc-flow f2" d="M180 4 C180 110, 480 74, 480 186" />
+                  <path class="dc-flow f3" d="M300 4 C300 102, 480 82, 480 186" />
+                  <path class="dc-flow f4" d="M420 4 C420 92, 480 94, 480 186" />
+                  <path class="dc-flow f4" d="M540 4 C540 92, 480 94, 480 186" />
+                  <path class="dc-flow f3" d="M660 4 C660 102, 480 82, 480 186" />
+                  <path class="dc-flow f2" d="M780 4 C780 110, 480 74, 480 186" />
+                  <path class="dc-flow f1" d="M900 4 C900 116, 480 68, 480 186" />
+                </svg>
+              </div>
+
+              <!-- High-fidelity macOS Dock Shelf -->
+              <div
+                class="dunk-dock-shelf"
+                id="dunk-shelf"
+                aria-hidden="true"
+              ></div>
+
+              <!-- 8 Real Official App Icons (driven 100% smoothly in 60fps JS) -->
+              <div class="dunk-app" data-idx="0">
+                <div class="dunk-icon">
+                  <img src="icons/goodnotes.jpg" alt="Goodnotes" />
+                </div>
+                <span class="dunk-fault">Goodnotes · No AI context</span>
+                <i class="dunk-dot"></i>
+              </div>
+
+              <div class="dunk-app" data-idx="1">
+                <div class="dunk-icon">
+                  <img src="icons/obsidian.jpg" alt="Obsidian" />
+                </div>
+                <span class="dunk-fault">Obsidian · $48/yr sync</span>
+                <i class="dunk-dot"></i>
+              </div>
+
+              <div class="dunk-app" data-idx="2">
+                <div class="dunk-icon">
+                  <img src="icons/chatgpt.jpg" alt="ChatGPT" />
+                </div>
+                <span class="dunk-fault">ChatGPT · Copy-paste hell</span>
+                <i class="dunk-dot"></i>
+              </div>
+
+              <div class="dunk-app" data-idx="3">
+                <div class="dunk-icon">
+                  <img src="icons/claude.jpg" alt="Claude" />
+                </div>
+                <span class="dunk-fault">Claude · Doesn’t see slides</span>
+                <i class="dunk-dot"></i>
+              </div>
+
+              <div class="dunk-app" data-idx="4">
+                <div class="dunk-icon">
+                  <img src="icons/gemini.jpg" alt="Gemini" />
+                </div>
+                <span class="dunk-fault">Gemini · Another tab</span>
+                <i class="dunk-dot"></i>
+              </div>
+
+              <div class="dunk-app" data-idx="5">
+                <div class="dunk-icon">
+                  <img src="icons/anki.jpg" alt="Anki" />
+                </div>
+                <span class="dunk-fault">Anki · 2006 UI · 482 due</span>
+                <i class="dunk-dot"></i>
+              </div>
+
+              <div class="dunk-app" data-idx="6">
+                <div class="dunk-icon">
+                  <img src="icons/gdrive.jpg" alt="Google Drive" />
+                </div>
+                <span class="dunk-fault">Drive · Manual folders</span>
+                <i class="dunk-dot"></i>
+              </div>
+
+              <div class="dunk-app" data-idx="7">
+                <div class="dunk-icon">
+                  <img src="icons/moodle.jpg" alt="Moodle" />
+                </div>
+                <span class="dunk-fault">Moodle · 14 clicks per PDF</span>
+                <i class="dunk-dot"></i>
+              </div>
+
+              <!-- Final Studyversal Icon in the lone Dock slot -->
+              <div class="dunk-sv" id="dunk-sv">
+                <div class="dunk-icon sv">
+                  <img src="studyversal.png" alt="Studyversal" />
+                </div>
+                <i class="dunk-dot sv-dot"></i>
+              </div>
+            </div>
+
+            <div class="dunk-controls">
+              <button
+                class="stage-control"
+                id="dunk-toggle"
+                aria-label="Play animation"
+              >
+                <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 4.5v15l12.5-7.5z" />
+                </svg>
+                <svg
+                  class="ic-pause"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  hidden
+                >
+                  <rect x="6" y="4" width="4" height="16" rx="1" />
+                  <rect x="14" y="4" width="4" height="16" rx="1" />
+                </svg>
+                <svg
+                  class="ic-replay"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  hidden
+                >
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+              </button>
+              <div class="dunk-prog" aria-hidden="true">
+                <i id="dunk-prog-fill"></i>
+              </div>
+              <span class="dunk-hint" id="dunk-hint">Scroll or press play</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="lesson wrap">
+        <div class="lesson-copy">
+          <h2>Ask about <em>this</em> part.</h2>
+          <p>
+            Draw a box around a diagram in a PDF and click <b>Ask</b>. The chat
+            opens beside the slide with the image attached.
+          </p>
+          <div class="chapters" role="group" aria-label="PDF walkthrough steps">
+            <button aria-pressed="true" data-chapter="0">
+              <span class="ch-bar"><i></i></span>Select the diagram
+            </button>
+            <button aria-pressed="false" data-chapter="1">
+              <span class="ch-bar"><i></i></span>Ask in context
+            </button>
+            <button aria-pressed="false" data-chapter="2">
+              <span class="ch-bar"><i></i></span>See the explanation
+            </button>
+          </div>
+        </div>
+
+        <div class="lesson-player">
+          <div
+            class="codified-stage"
+            id="pdf-demo"
+            data-phase="0"
+            role="region"
+            aria-label="Interactive Studyversal PDF to chat walkthrough"
+          >
+            <div class="demo-app">
+              <div class="demo-topbar">
+                <span class="dt-left">
+                  <svg viewBox="0 0 24 24" class="dt-ico" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="16" rx="2" />
+                    <path d="M9 4v16" />
+                  </svg>
+                  <svg viewBox="0 0 24 24" class="dt-ico dim" aria-hidden="true">
+                    <path d="m15 18-6-6 6-6" />
+                  </svg>
+                  <svg viewBox="0 0 24 24" class="dt-ico dim" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                  <span class="dt-crumb"
+                    ><em>Physics 1</em> / <strong>Oscillations</strong></span
+                  >
+                </span>
+                <span class="dt-seg">
+                  <span>Note</span>
+                  <span class="on">Slides</span>
+                  <span>Cards</span>
+                </span>
+                <span class="dt-right">
+                  <svg viewBox="0 0 24 24" class="dt-ico" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="16" rx="2" />
+                    <path d="M12 4v16" />
+                  </svg>
+                  <span class="dt-chat-btn">
+                    <svg viewBox="0 0 24 24" class="dt-ico" aria-hidden="true">
+                      <path
+                        d="M21 12a8 8 0 0 1-8 8H7l-4 3v-7a8 8 0 1 1 18-4Z"
+                      />
+                    </svg>
+                  </span>
+                </span>
+              </div>
+
+              <div class="demo-body">
+                <div class="demo-pdf-area">
+                  <div class="demo-slide">
+                    <div class="sl-kicker">Physics 1 &nbsp;/&nbsp; Lecture 5</div>
+                    <div class="sl-title">Hooke’s law</div>
+                    <div class="sl-sub">
+                      The restoring force is proportional to the displacement.
+                    </div>
+
+                    <div class="sl-diagram-wrap">
+                      <svg
+                        class="sl-svg"
+                        viewBox="0 0 640 240"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <!-- Wall & Floor -->
+                        <path
+                          d="M42 62 V176 H598"
+                          stroke="#64748b"
+                          stroke-width="4"
+                          stroke-linecap="square"
+                        />
+                        <!-- Equilibrium dashed line -->
+                        <line
+                          x1="336"
+                          y1="22"
+                          x2="336"
+                          y2="216"
+                          stroke="#94a3b8"
+                          stroke-width="2"
+                          stroke-dasharray="6 6"
+                        />
+                        <!-- Zigzag spring -->
+                        <path
+                          d="M44 128 H82 L94 100 L114 156 L134 100 L154 156 L174 100 L194 156 L214 100 L234 156 L254 100 L274 156 L294 100 L314 156 L334 100 L354 156 L374 100 L394 156 L414 100 L426 128 H456"
+                          stroke="#2c3e50"
+                          stroke-width="3.6"
+                          stroke-linejoin="round"
+                          stroke-linecap="round"
+                        />
+                        <!-- Mass block -->
+                        <rect
+                          x="456"
+                          y="78"
+                          width="96"
+                          height="94"
+                          rx="8"
+                          fill="#3b66d4"
+                        />
+                        <text
+                          x="504"
+                          y="135"
+                          text-anchor="middle"
+                          fill="#ffffff"
+                          font-family="Georgia, serif"
+                          font-style="italic"
+                          font-size="34"
+                        >
+                          m
+                        </text>
+                        <!-- k label -->
+                        <text
+                          x="224"
+                          y="76"
+                          text-anchor="middle"
+                          fill="#2c3e50"
+                          font-family="Georgia, serif"
+                          font-style="italic"
+                          font-size="28"
+                        >
+                          k
+                        </text>
+                        <!-- Equilibrium label -->
+                        <text
+                          x="266"
+                          y="206"
+                          text-anchor="middle"
+                          fill="#64748b"
+                          font-family="Inter, sans-serif"
+                          font-size="20"
+                          font-weight="500"
+                        >
+                          Equilibrium
+                        </text>
+                        <!-- Red force arrow F = -kx -->
+                        <g class="force-arrow">
+                          <text
+                            x="430"
+                            y="34"
+                            text-anchor="middle"
+                            fill="#b84a32"
+                            font-family="Georgia, serif"
+                            font-style="italic"
+                            font-size="28"
+                          >
+                            F = −kx
+                          </text>
+                          <line
+                            x1="500"
+                            y1="56"
+                            x2="368"
+                            y2="56"
+                            stroke="#b84a32"
+                            stroke-width="5"
+                          />
+                          <polygon
+                            points="356,56 373,45 373,67"
+                            fill="#b84a32"
+                          />
+                        </g>
+                        <!-- Blue displacement arrow x > 0 -->
+                        <g class="disp-arrow">
+                          <line
+                            x1="338"
+                            y1="196"
+                            x2="492"
+                            y2="196"
+                            stroke="#3b66d4"
+                            stroke-width="4.5"
+                          />
+                          <polygon
+                            points="504,196 487,185 487,207"
+                            fill="#3b66d4"
+                          />
+                          <text
+                            x="420"
+                            y="231"
+                            text-anchor="middle"
+                            fill="#3b66d4"
+                            font-family="Georgia, serif"
+                            font-style="italic"
+                            font-size="27"
+                          >
+                            x &gt; 0
+                          </text>
+                        </g>
+                      </svg>
+
+                      <div class="sl-marquee" aria-hidden="true"></div>
+                      <div class="sl-ask-bar" aria-hidden="true">
+                        <span class="ask-hit">Ask</span>
+                        <span>Copy image</span>
+                        <span class="ask-x">×</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="demo-zoom-pill" aria-hidden="true">
+                    <span>1 of 1</span>
+                    <i></i>
+                    <span>−</span>
+                    <span>100%</span>
+                    <span>+</span>
+                  </div>
+                </div>
+
+                <div class="demo-chat-drawer">
+                  <div class="dc-head">
+                    <span class="dc-title" id="dc-title">New chat ⌄</span>
+                    <span class="dc-plus">+</span>
+                  </div>
+
+                  <div class="dc-suggestions">
+                    <div>
+                      <strong>Make notes</strong
+                      ><span>A complete note from the slides, explained</span>
+                    </div>
+                    <div>
+                      <strong>Make cards</strong
+                      ><span>Flashcards from the lecture, one fact each</span>
+                    </div>
+                    <div>
+                      <strong>Teach me</strong
+                      ><span>Step by step, with questions until it sits</span>
+                    </div>
+                    <div>
+                      <strong>Practice</strong
+                      ><span>New problems like the ones on your sheets</span>
+                    </div>
+                  </div>
+
+                  <div class="dc-thread">
+                    <div class="dc-sent-chip">
+                      <span class="dc-thumb" aria-hidden="true">
+                        <svg viewBox="0 0 120 46" fill="none">
+                          <rect width="120" height="46" rx="4" fill="#fff" />
+                          <path
+                            d="M10 14 V34 H110"
+                            stroke="#64748b"
+                            stroke-width="1.5"
+                          />
+                          <path
+                            d="M12 24 H22 L28 18 L34 30 L40 18 L46 30 L52 18 L58 30 L64 18 L70 30 L74 24 H84"
+                            stroke="#2c3e50"
+                            stroke-width="1.4"
+                          />
+                          <rect
+                            x="84"
+                            y="16"
+                            width="18"
+                            height="16"
+                            rx="2"
+                            fill="#3b66d4"
+                          />
+                          <line
+                            x1="92"
+                            y1="10"
+                            x2="66"
+                            y2="10"
+                            stroke="#b84a32"
+                            stroke-width="2"
+                          />
+                        </svg>
+                      </span>
+                      <span>05 Oscillations – ...</span>
+                    </div>
+                    <div class="dc-user-bubble">
+                      Why does the red arrow point left?
+                    </div>
+
+                    <div class="dc-trace">› Read 5 Oscillations</div>
+
+                    <div class="dc-reply">
+                      <p class="r1">
+                        The block is <strong>to the right of equilibrium</strong>,
+                        so the spring is stretched. It pulls the block back to
+                        the left.
+                      </p>
+                      <p class="r2">
+                        That’s the minus sign in <em>F = −kx</em>. Here
+                        <em>x &gt; 0</em>, so <em>F &lt; 0</em>.
+                      </p>
+                      <p class="r3">
+                        Push the block past equilibrium and both arrows reverse.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="dc-composer">
+                    <div class="dc-attached">
+                      <span class="dc-thumb" aria-hidden="true">
+                        <svg viewBox="0 0 120 46" fill="none">
+                          <rect width="120" height="46" rx="4" fill="#fff" />
+                          <path
+                            d="M10 14 V34 H110"
+                            stroke="#64748b"
+                            stroke-width="1.5"
+                          />
+                          <path
+                            d="M12 24 H22 L28 18 L34 30 L40 18 L46 30 L52 18 L58 30 L64 18 L70 30 L74 24 H84"
+                            stroke="#2c3e50"
+                            stroke-width="1.4"
+                          />
+                          <rect
+                            x="84"
+                            y="16"
+                            width="18"
+                            height="16"
+                            rx="2"
+                            fill="#3b66d4"
+                          />
+                          <line
+                            x1="92"
+                            y1="10"
+                            x2="66"
+                            y2="10"
+                            stroke="#b84a32"
+                            stroke-width="2"
+                          />
+                        </svg>
+                      </span>
+                      <span>05 Oscillations – slides ...</span>
+                      <em>×</em>
+                    </div>
+                    <div class="dc-input" id="dc-input">
+                      <span class="dc-placeholder">Ask about this lecture</span>
+                      <span class="dc-typed" id="dc-typed"></span
+                      ><span class="dc-caret" aria-hidden="true"></span>
+                    </div>
+                    <div class="dc-comp-foot">
+                      <span>+</span>
+                      <span class="dc-model">Claude Code ⌄</span>
+                      <span class="dc-send">↑</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <span class="demo-cursor" id="demo-cursor" aria-hidden="true">
+                <svg viewBox="0 0 24 28">
+                  <path
+                    d="M2 2L22 15 13 16 8 25Z"
+                    fill="#121314"
+                    stroke="white"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </div>
+          </div>
+          <div class="demo-foot">
+            <button
+              class="stage-control"
+              id="demo-toggle"
+              aria-label="Pause walkthrough"
+            >
+              <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16" rx="1" />
+                <rect x="14" y="4" width="4" height="16" rx="1" />
+              </svg>
+              <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true" hidden>
+                <path d="M7 4.5v15l12.5-7.5z" />
+              </svg>
+              <svg class="ic-replay" viewBox="0 0 24 24" aria-hidden="true" hidden>
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+            </button>
+            <p id="description">Draw a box around the diagram.</p>
+          </div>
+        </div>
+      </section>
+      <section class="workflow wrap" id="practice">
+        <h2>From lecture to exam day.</h2>
+        <div class="tools" role="group" aria-label="Explore Studyversal">
+          <button aria-pressed="true">Notes</button
+          ><button aria-pressed="false">Flashcards</button
+          ><button aria-pressed="false">AI chat</button
+          ><button aria-pressed="false">Today</button>
+        </div>
+        <div class="examples" aria-live="polite">
+          <!-- TAB 0: NOTES + SLIDES SPLIT ANIMATION -->
+          <article>
+            <div>
+              <h3>Keep the slides beside your notes.</h3>
+              <p>
+                Read your notes and the original PDF side by side. Studyversal
+                pairs each lecture with its slides so you can open both
+                together.
+              </p>
+            </div>
+            <div
+              class="mini-stage"
+              data-mini="notes"
+              role="region"
+              aria-label="Animated Studyversal split view showing lecture notes alongside PDF slides"
+            >
+              <div class="ms-topbar">
+                <span class="ms-left">
+                  <svg viewBox="0 0 24 24" class="dt-ico" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="16" rx="2" />
+                    <path d="M9 4v16" />
+                  </svg>
+                  <span class="dt-crumb"
+                    ><em>Physics 1</em> / <strong>Oscillations</strong></span
+                  >
+                </span>
+                <span class="dt-seg">
+                  <span class="on">Note</span>
+                  <span>Slides</span>
+                  <span>Cards</span>
+                </span>
+                <span class="ms-right">
+                  <span class="ms-split-btn">
+                    <svg viewBox="0 0 24 24" class="dt-ico" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="16" rx="2" />
+                      <path d="M12 4v16" />
+                    </svg>
+                  </span>
+                </span>
+              </div>
+              <div class="ms-notes-body">
+                <div class="ms-note-col">
+                  <div class="ms-h1">5 Oscillations</div>
+                  <div class="ms-src">Source: 05 Oscillations – slides.pdf</div>
+                  <p class="ms-p">
+                    An oscillation is a motion that repeats itself. Pull a mass
+                    on a spring to one side and let go: the spring pulls it
+                    back, it overshoots, and the same happens on the other side.
+                  </p>
+                  <div class="ms-h2">Simple harmonic motion</div>
+                  <p class="ms-p">
+                    The restoring force grows with the distance from
+                    equilibrium, and always points back to it:
+                  </p>
+                  <div class="ms-eq">F = −kx &nbsp;⇒&nbsp; ẍ + ω²x = 0</div>
+                  <div class="ms-callout">
+                    <strong>Worth remembering</strong>
+                    <span>
+                      The period <em>T = 2π√(m/k)</em> does not depend on the
+                      amplitude. A bigger swing is also a faster one.
+                    </span>
+                  </div>
+                </div>
+                <div class="ms-slides-col">
+                  <div class="ms-slides-head">
+                    <span>Oscillations</span>
+                    <span class="ms-mini-seg">
+                      <span>Note</span><span class="on">Slides</span>
+                    </span>
+                  </div>
+                  <div class="ms-slides-track">
+                    <div class="ms-slide-card">
+                      <div class="ms-sc-title">Oscillations</div>
+                      <div class="ms-sc-sub">Lecture 5</div>
+                      <div class="ms-sc-foot">Physics 1 · Oscillations</div>
+                    </div>
+                    <div class="ms-slide-card ms-slide-card-2">
+                      <div class="ms-sc-title">What oscillates?</div>
+                      <ul>
+                        <li>A mass on a spring</li>
+                        <li>A pendulum, for small angles</li>
+                        <li>The current in an LC circuit</li>
+                      </ul>
+                      <div class="ms-sc-foot">Physics 1 · Oscillations</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- TAB 1: FLASHCARDS FSRS REVIEW ANIMATION -->
+          <article hidden>
+            <div>
+              <h3>See what stuck.</h3>
+              <p>
+                Reveal the answer and rate how hard it was to remember. Your
+                rating sets the next review. The time under each button shows
+                when the card will come back.
+              </p>
+            </div>
+            <div
+              class="mini-stage"
+              data-mini="cards"
+              role="region"
+              aria-label="Animated Studyversal flashcard review session"
+            >
+              <div class="ms-app-shell">
+                <div class="ms-sidebar" aria-hidden="true">
+                  <div class="ms-sb-search">Search <span>⌘K</span></div>
+                  <div>Today</div>
+                  <div>Inbox</div>
+                  <div>Library</div>
+                  <div>Practice</div>
+                  <div class="on">Flashcards</div>
+                  <div>Chat</div>
+                </div>
+                <div class="ms-main">
+                  <div class="ms-topbar">
+                    <span class="ms-left">
+                      <span class="dt-crumb"><strong>Physics</strong></span>
+                    </span>
+                  </div>
+                  <div class="ms-fc-prog"><i></i></div>
+                  <div class="ms-fc-body">
+                    <div class="ms-fc-deck">Physics</div>
+                    <div class="ms-fc-q" id="ms-fc-q">
+                      What does the minus sign in <em>F = −kx</em> mean?
+                    </div>
+                    <div class="ms-fc-a" id="ms-fc-a">
+                      The force points <strong>back to equilibrium</strong>,
+                      against the displacement.
+                    </div>
+                  </div>
+                  <div class="ms-fc-foot">
+                    <div class="ms-fc-show">Show answer</div>
+                    <div class="ms-fc-rates">
+                      <span><strong>Again</strong><em>1 min</em></span>
+                      <span><strong>Hard</strong><em>6 min</em></span>
+                      <span class="good"
+                        ><strong>Good</strong><em>10 min</em></span
+                      >
+                      <span><strong>Easy</strong><em>8 days</em></span>
+                    </div>
+                    <div class="ms-fc-left" id="ms-fc-left">2 left</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- TAB 2: AI CHAT ANIMATION -->
+          <article hidden>
+            <div>
+              <h3>Ask about the line that lost you.</h3>
+              <p>
+                Select a passage and ask a follow-up. Here, a student asks why
+                there’s a minus sign in Hooke’s law.
+              </p>
+            </div>
+            <div
+              class="mini-stage"
+              data-mini="chat"
+              role="region"
+              aria-label="Animated Studyversal AI chat grounded in lecture notes"
+            >
+              <div class="ms-app-shell">
+                <div class="ms-sidebar" aria-hidden="true">
+                  <div class="ms-sb-search">Search <span>⌘K</span></div>
+                  <div>Today</div>
+                  <div>Inbox <b>1</b></div>
+                  <div>Library</div>
+                  <div>Practice</div>
+                  <div>Flashcards</div>
+                  <div class="on">Chat</div>
+                </div>
+                <div class="ms-main">
+                  <div class="ms-topbar">
+                    <span class="ms-left">
+                      <span class="dt-crumb"
+                        >Why is there a minus in Hooke’s law…</span
+                      >
+                    </span>
+                  </div>
+                  <div class="ms-chat-body">
+                    <div class="ms-c-user">
+                      Why is there a minus in Hooke’s law, and what would happen
+                      without it?
+                    </div>
+                    <div class="ms-c-trace">› Read 5 Oscillations</div>
+                    <div class="ms-c-p p1">
+                      The minus sign says that the force always points
+                      <strong>back to equilibrium</strong>.
+                    </div>
+                    <div class="ms-c-p p2">
+                      Pull the mass to the right, so <em>x &gt; 0</em>, and the
+                      spring pulls to the left: <em>F = −kx &lt; 0</em>.
+                    </div>
+                    <div class="ms-c-eq p2">
+                      mẍ = −kx &nbsp;⇒&nbsp; ẍ = −(k/m)x
+                    </div>
+                    <div class="ms-c-p p3">
+                      Without the minus sign, the solution would be
+                      <em>e<sup>ωt</sup></em> and the mass would fly off.
+                    </div>
+                    <div class="ms-c-links p3">
+                      • Your slides show this on <span>slide 3</span>.<br />
+                      • The energy view is in <span>your note</span>.
+                    </div>
+                  </div>
+                  <div class="ms-chat-comp" aria-hidden="true">
+                    <span>Reply</span>
+                    <span class="ms-comp-send">↑</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- TAB 3: TODAY PLAN ANIMATION -->
+          <article hidden>
+            <div>
+              <h3>Know where to start tomorrow.</h3>
+              <p>
+                See which cards are due, what to read and which sheet to solve.
+                If you miss a day, Studyversal reschedules the unfinished work.
+              </p>
+            </div>
+            <div
+              class="mini-stage"
+              data-mini="today"
+              role="region"
+              aria-label="Animated Studyversal Today plan and exam countdown"
+            >
+              <div class="ms-app-shell">
+                <div class="ms-sidebar" aria-hidden="true">
+                  <div class="ms-sb-search">Search <span>⌘K</span></div>
+                  <div class="on">Today</div>
+                  <div>Inbox <b>1</b></div>
+                  <div>Library</div>
+                  <div>Practice</div>
+                  <div>Flashcards</div>
+                  <div>Chat</div>
+                </div>
+                <div class="ms-main">
+                  <div class="ms-today-body">
+                    <div class="ms-today-left">
+                      <div class="ms-day-title">Sunday 27 December</div>
+                      <div class="ms-day-seg">
+                        <span class="on">Today</span><span>Plan</span>
+                      </div>
+                      <div class="ms-cards-box">
+                        <div>
+                          <strong>Cards</strong>
+                          <span>8 to review · 2 min</span>
+                        </div>
+                        <span class="ms-cont-btn">Continue</span>
+                      </div>
+                      <div class="ms-todo-box">
+                        <div class="ms-todo-head">
+                          <span>To do</span>
+                          <span id="ms-todo-time">1 h 40, 1 h 42 with cards</span>
+                        </div>
+                        <div class="ms-todo-row t1">
+                          <i class="ms-chk">✓</i>
+                          <span>Read 5 Oscillations</span>
+                          <em>Physics 1 · 40 min</em>
+                        </div>
+                        <div class="ms-todo-row t2">
+                          <i class="ms-chk">✓</i>
+                          <span>Solve Sheet 05</span>
+                          <em>Physics 1 · 1 h</em>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="ms-today-exams">
+                      <div class="ms-ex-head">Exams</div>
+                      <div class="ms-ex-item">
+                        <div>
+                          <strong>Physics 1</strong><span>18 days</span>
+                        </div>
+                        <em>Thu 14 Jan</em>
+                        <div class="ms-ex-bar"><i id="ms-ex-fill"></i></div>
+                      </div>
+                      <div class="ms-ex-item">
+                        <div>
+                          <strong>Linear Algebra</strong><span>26 days</span>
+                        </div>
+                        <em>Fri 22 Jan</em>
+                        <div class="ms-ex-bar"><i></i></div>
+                      </div>
+                      <div class="ms-ex-item">
+                        <div>
+                          <strong>Programming</strong><span>33 days</span>
+                        </div>
+                        <em>Fri 29 Jan</em>
+                        <div class="ms-ex-bar"><i></i></div>
+                      </div>
+                      <div class="ms-ex-item">
+                        <div>
+                          <strong>Chemistry</strong><span>41 days</span>
+                        </div>
+                        <em>Sat 6 Feb</em>
+                        <div class="ms-ex-bar"><i></i></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <dialog id="zoom" aria-label="Studyversal desktop preview">
+        <form method="dialog">
+          <button aria-label="Close preview">×</button>
+        </form>
+        <img alt="" />
+      </dialog>
+      <section class="ipad-section wrap" id="ipad">
+        <div class="section-head">
+          <span class="kicker-tag">iPad + Apple Pencil · Live Sync</span>
+          <h2>Solve by hand on iPad.<br />Watch it <em>live</em> on your Mac.</h2>
+          <p>
+            Work through exercise sheets with Apple Pencil, one problem per
+            page, with three-step hints when you’re stuck. Your Mac mirrors
+            every stroke as you write it, checks your answer beside the page,
+            and brings back what went wrong before the exam.
+          </p>
+        </div>
+
+        <div
+          class="ipad-stage"
+          id="ipad-demo"
+          role="region"
+          aria-label="Animated iPad Apple Pencil handwriting syncing live to Studyversal for Mac"
+        >
+          <!-- iPad Pro Frame -->
+          <div class="ipad-device">
+            <div class="ipad-screen">
+              <div class="ipad-bar">
+                <span>Sheet 05 · Problem 2</span>
+                <span class="ipad-pencil-pill">Apple Pencil</span>
+              </div>
+              <div class="ipad-question">
+                <strong>2.</strong> A 0.40 kg mass hangs on a spring with
+                <em>k</em> = 10 N/m. Find the period <em>T</em>.
+              </div>
+              <div class="ipad-paper">
+                <svg
+                  class="ink-svg"
+                  viewBox="0 0 420 190"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <!-- Handwriting stroke 1: T = 2π √(m/k) -->
+                  <path
+                    class="ink-stroke s1"
+                    d="M28 42 H62 M45 42 V80 M82 56 H102 M82 68 H102 M122 50 C128 38, 146 38, 144 52 C142 66, 120 74, 120 80 H148 M160 52 H188 M168 52 L164 80 M180 52 L182 80 M202 68 L212 80 L226 32 H318 M236 62 V78 M236 65 C242 56, 250 58, 250 66 V78 M250 65 C256 56, 264 58, 264 66 V78 M274 78 L286 46 M294 46 V78 M294 64 L308 52 M298 61 L310 78"
+                    stroke="#f4f4f6"
+                    stroke-width="3.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <!-- Handwriting stroke 2: = 2π · 0.2 = 1.26 s -->
+                  <path
+                    class="ink-stroke s2"
+                    d="M42 126 H62 M42 138 H62 M80 120 C86 108, 102 108, 100 122 C98 134, 78 142, 78 148 H104 M114 122 H140 M121 122 L118 148 M132 122 L134 148 M154 134 H156 M172 132 C172 116, 188 116, 188 132 C188 148, 172 148, 172 132 M198 146 H200 M212 120 C218 108, 232 108, 230 122 C228 134, 210 142, 210 148 H234 M252 126 H272 M252 138 H272 M290 116 V148 M300 146 H302 M314 120 C320 110, 334 112, 332 124 C330 134, 312 142, 312 148 H334 M358 118 C346 122, 344 146, 356 148 C368 148, 368 132, 356 132 C348 132, 346 138, 348 142 M386 120 C376 120, 376 132, 386 134 C396 136, 396 148, 382 148"
+                    stroke="#f4f4f6"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <!-- Underline final answer -->
+                  <path
+                    class="ink-stroke s3"
+                    d="M286 162 Q342 158 398 161"
+                    stroke="#3b7bff"
+                    stroke-width="3.2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <div class="ipad-hints">
+                <span class="hint-pill h1">1. Nudge</span>
+                <span class="hint-pill">2. Next step</span>
+                <span class="hint-pill">3. Solution</span>
+                <span class="ipad-check-btn">Check</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Sync Connector -->
+          <div class="sync-bridge" aria-hidden="true">
+            <span class="sync-line"><i></i></span>
+            <span class="sync-badge">Live ink</span>
+          </div>
+
+          <!-- Mac Mirror Window -->
+          <div class="mac-hand-window">
+            <div class="ms-topbar">
+              <span class="ms-left">
+                <span class="dt-crumb"
+                  ><em>Physics 1</em> / <strong>Sheet 05</strong></span
+                >
+              </span>
+              <span class="hand-live-pill"><i></i>On your iPad now</span>
+            </div>
+            <div class="mac-hand-body">
+              <div class="mac-hand-head">
+                <strong>Problem 2</strong>
+                <span class="hand-verdict" id="hand-verdict"
+                  >Right · with a nudge</span
+                >
+              </div>
+              <div class="mac-hand-leaf">
+                <svg
+                  class="ink-svg"
+                  viewBox="0 0 420 190"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    class="ink-stroke s1"
+                    d="M28 42 H62 M45 42 V80 M82 56 H102 M82 68 H102 M122 50 C128 38, 146 38, 144 52 C142 66, 120 74, 120 80 H148 M160 52 H188 M168 52 L164 80 M180 52 L182 80 M202 68 L212 80 L226 32 H318 M236 62 V78 M236 65 C242 56, 250 58, 250 66 V78 M250 65 C256 56, 264 58, 264 66 V78 M274 78 L286 46 M294 46 V78 M294 64 L308 52 M298 61 L310 78"
+                    stroke="#f4f4f6"
+                    stroke-width="3.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    class="ink-stroke s2"
+                    d="M42 126 H62 M42 138 H62 M80 120 C86 108, 102 108, 100 122 C98 134, 78 142, 78 148 H104 M114 122 H140 M121 122 L118 148 M132 122 L134 148 M154 134 H156 M172 132 C172 116, 188 116, 188 132 C188 148, 172 148, 172 132 M198 146 H200 M212 120 C218 108, 232 108, 230 122 C228 134, 210 142, 210 148 H234 M252 126 H272 M252 138 H272 M290 116 V148 M300 146 H302 M314 120 C320 110, 334 112, 332 124 C330 134, 312 142, 312 148 H334 M358 118 C346 122, 344 146, 356 148 C368 148, 368 132, 356 132 C348 132, 346 138, 348 142 M386 120 C376 120, 376 132, 386 134 C396 136, 396 148, 382 148"
+                    stroke="#f4f4f6"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    class="ink-stroke s3"
+                    d="M286 162 Q342 158 398 161"
+                    stroke="#3b7bff"
+                    stroke-width="3.2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <div class="mac-hand-note">
+                <p>
+                  <strong>Checked:</strong> Clean substitution of
+                  <em>m/k = 0.04 s²</em>, giving <em>T = 2π(0.2) ≈ 1.26 s</em>.
+                </p>
+                <span><em>It read:</em> T = 2π√(m/k) = 1.26 s</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="duo-section wrap" id="autopilot">
+        <div class="duo-grid">
+          <!-- Moodle Inbox Card -->
+          <div class="feature-showcase" id="moodle-demo">
+            <div class="fs-copy">
+              <span class="kicker-tag">Moodle Inbox</span>
+              <h3>New slides file themselves.</h3>
+              <p>
+                Connect your university’s Moodle once. Studyversal checks daily
+                for new PDFs, files clear ones into the right course with
+                one-click undo, and puts announced exams straight onto Today.
+              </p>
+            </div>
+            <div class="fs-window">
+              <div class="moodle-steps">
+                <span class="m-step ms1"><i>✓</i>Courses</span>
+                <span class="m-step ms2"><i>✓</i>New files</span>
+                <span class="m-step ms3"><i>✓</i>Deadlines</span>
+              </div>
+              <div class="moodle-feed">
+                <div class="m-row mr1">
+                  <div>
+                    <strong>06 Resonance – slides.pdf</strong>
+                    <span>Filed → Physics 1 / materials</span>
+                  </div>
+                  <em>Undo</em>
+                </div>
+                <div class="m-row mr2">
+                  <div>
+                    <strong>Sheet 06.pdf</strong>
+                    <span>Filed → Physics 1 / exercises</span>
+                  </div>
+                  <em>Undo</em>
+                </div>
+                <div class="m-date mr3">
+                  <span>New exam found</span>
+                  <strong>Physics 1 Midterm · Thu 14 Jan</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Local Python Coding Workbench -->
+          <div class="feature-showcase" id="code-demo">
+            <div class="fs-copy">
+              <span class="kicker-tag">Coding Workbench</span>
+              <h3>Run Python against hidden tests.</h3>
+              <p>
+                Practise programming with a local editor that runs Python right
+                on your computer, verifies your solution against hidden tests,
+                and unlocks hints before showing the answer.
+              </p>
+            </div>
+            <div class="fs-window code-win">
+              <div class="code-bar">
+                <span>oscillations.py</span>
+                <span class="code-run-btn">Check</span>
+              </div>
+              <pre class="code-editor"><code><span class="kw">from</span> math <span class="kw">import</span> pi, sqrt
+
+<span class="kw">def</span> <span class="fn">period</span>(mass, k):
+    <span class="kw">return</span> 2 * pi * sqrt(mass / k)</code></pre>
+              <div class="code-tests">
+                <div class="ct-row ct1"><i>✓</i>test_unit_spring<span>0.4 ms</span></div>
+                <div class="ct-row ct2"><i>✓</i>test_heavy_mass<span>0.3 ms</span></div>
+                <div class="ct-row ct3"><i>✓</i>test_precision<span>0.3 ms</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="exam wrap">
+        <div>
+          <h2>Already know last year’s exam by heart?</h2>
+          <p>
+            Give your AI the paper. Studyversal makes a new one in the same
+            format, with worked solutions in a separate note. Mark what you
+            missed and the next sheet focuses on those problems.
+          </p>
+        </div>
+        <div class="papers">
+          <div class="sheet original">Physics I &nbsp; / &nbsp; Past exam</div>
+          <div class="sheet">
+            <small>Physics I <span>Practice exam</span></small>
+            <h3>2. &nbsp; Simple pendulum</h3>
+            <p>
+              A pendulum has a period of 2 seconds. Its length is quadrupled.
+              What is the new period? Assume small angles.
+            </p>
+            <div
+              class="choices"
+              role="group"
+              aria-label="Choose the new period"
+            >
+              <button>1 s</button><button>2 s</button
+              ><button data-correct>4 s</button><button>8 s</button>
+            </div>
+            <div id="feedback" aria-live="polite">
+              Choose an answer to check your work.
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="bento-section wrap" id="more">
+        <div class="section-head">
+          <span class="kicker-tag">Built to stay out of your way</span>
+          <h2>Everything stays yours.</h2>
+          <p>
+            Plain files on your disk, transparent AI memory, and private sync —
+            designed for an entire degree, not one exam week.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <div class="bento-card">
+            <div class="bento-pill">Plain files</div>
+            <h3>Local-first Markdown &amp; PDFs</h3>
+            <p>
+              Your library is just a folder on your Mac. Open any note in any
+              editor, back it up anywhere, and never lose your work to a closed
+              database.
+            </p>
+            <div class="bento-tree" aria-hidden="true">
+              <span>Semester 1 / Physics /</span>
+              <em>notes/3 Friction.md</em>
+              <em>materials/03 Friction – slides.pdf</em>
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <div class="bento-pill">About me.md</div>
+            <h3>Memory you can read and edit</h3>
+            <p>
+              What the AI learns about how you study lives in one plain
+              Markdown file. Edit a line whenever you want — every new chat
+              respects it.
+            </p>
+          </div>
+
+          <div class="bento-card">
+            <div class="bento-pill">Skills · /</div>
+            <h3>One-click workflows, editable</h3>
+            <p>
+              Trigger <code>/notes</code>, <code>/cards</code>,
+              <code>/drill</code>, or <code>/teach</code> from any lecture.
+              Every skill is plain text you can customise or write from scratch.
+            </p>
+          </div>
+
+          <div class="bento-card">
+            <div class="bento-pill">One-click Undo</div>
+            <h3>Every AI edit is reversible</h3>
+            <p>
+              Each reply lists every note, sheet, and flashcard it created or
+              changed. Don’t like a result? One click puts everything back.
+            </p>
+          </div>
+
+          <div class="bento-card">
+            <div class="bento-pill">Zero-server Sync</div>
+            <h3>Your own Google Drive</h3>
+            <p>
+              Sync Mac, iPhone, and iPad in seconds through a hidden folder in
+              your own Drive — no Studyversal server in between, with separate
+              profiles per library.
+            </p>
+          </div>
+
+          <div class="bento-card">
+            <div class="bento-pill">Anki + FSRS · ⌘K</div>
+            <h3>Bring your decks, search everything</h3>
+            <p>
+              Import Anki cards with their review history, schedule with FSRS,
+              jump anywhere with <code>⌘K</code>, and split any two files with
+              <code>⌘D</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="wrap">
+        <h2>Questions</h2>
+        <div>
+          <details>
+            <summary>Is Studyversal free?</summary>
+            <p>
+              It is free while it is in beta. AI features use your own provider account, which may have its own costs.
+            </p>
+          </details>
+          <details>
+            <summary>Where do my notes live?</summary>
+            <p>
+              Your notes and PDFs stay in a folder on your computer. When you
+              use AI, your question and the files it needs go to the provider
+              you choose.
+            </p>
+          </details>
+          <details>
+            <summary>Why does it ask for a Google account?</summary>
+            <p>
+              Sign in only if you want to sync your library through a hidden
+              folder in your Google Drive. Studyversal can’t see other files in
+              your Drive.
+            </p>
+          </details>
+          <details>
+            <summary>Can I bring my Anki cards?</summary>
+            <p>
+              Yes. You can import your cards and review progress from Anki.
+              Studyversal uses FSRS to schedule your reviews.
+            </p>
+          </details>
+          <details>
+            <summary>Can I study on my phone?</summary>
+            <p>
+              The
+              iPhone and iPad companion app
+              lets you review cards, read notes and check your plan. Your Mac
+              handles AI questions.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="end wrap" id="download">
+        <img src="studyversal.png" alt="" />
+        <h2>Get Studyversal</h2>
+        <div class="downloads">
+          <div class="actions">
+            <button class="primary" data-install="mac">
+              <svg class="icon solid" aria-hidden="true">
+                <use href="#apple" /></svg
+              >Download for Mac
+            </button>
+            <button class="secondary" data-install="ios">
+              <svg class="icon solid" aria-hidden="true">
+                <use href="#appstore" /></svg
+              >iOS app
+            </button>
+          </div>
+          <small class="upcoming"
+            ><span>Coming soon</span
+            ><span
+              ><svg class="icon solid" viewBox="0 0 20 20" aria-hidden="true">
+                <path
+                  d="M1 1h8.2v8.2H1zm9.8 0H19v8.2h-8.2zM1 10.8h8.2V19H1zm9.8 0H19V19h-8.2z"
+                /></svg
+              >Windows</span
+            ><span
+              ><svg class="icon solid" aria-hidden="true">
+                <use href="#android" /></svg
+              >Android</span
+            ></small
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="#home"
+        ><img src="studyversal.png" alt="" />Studyversal</a
+      ><a href="privacy.html">Privacy policy</a>
+    </footer>
+    <dialog aria-labelledby="install-title">
+      <form method="dialog">
+        <button aria-label="Close">
+          <svg class="icon x" aria-hidden="true"><use href="#x" /></svg>
+        </button>
+      </form>
+      <h3 id="install-title">Get Studyversal</h3>
+      <p id="availability"></p>
+    </dialog>
+  </body>
+</html>
