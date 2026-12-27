@@ -2629,62 +2629,62 @@ dialog pre:not([hidden]) ~ a {
 /* Luminous white glow + Apple-style glass gloss on the Studyversal icon */
 .fin-logo-stage {
   position: relative;
-  width: 112px;
-  height: 112px;
-  margin-bottom: 20px;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 22px;
   display: grid;
   place-items: center;
 }
 .fin-glow {
   position: absolute;
-  inset: -44px;
+  inset: -48px;
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(255, 255, 255, 0.34) 0%,
-    rgba(255, 255, 255, 0.14) 34%,
-    rgba(255, 255, 255, 0.03) 62%,
+    rgba(255, 255, 255, 0.38) 0%,
+    rgba(255, 255, 255, 0.16) 34%,
+    rgba(255, 255, 255, 0.04) 60%,
     transparent 76%
   );
-  filter: blur(18px);
+  filter: blur(20px);
   opacity: 0;
   pointer-events: none;
   will-change: transform, opacity;
 }
 .fin-logo-wrap {
   position: relative;
-  width: 106px;
-  height: 106px;
-  border-radius: 26px;
-  background: #141418;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.52),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
-    0 20px 56px rgba(0, 0, 0, 0.85),
-    0 0 36px rgba(255, 255, 255, 0.14);
+  width: 96px;
+  height: 96px;
+  border-radius: 22px;
+  background: transparent;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.85);
   display: grid;
   place-items: center;
   overflow: hidden;
 }
 .fin-logo {
-  width: 72px;
-  height: 72px;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+  transform: scale(1.232);
   position: relative;
   z-index: 1;
 }
-/* Apple-style upper-arc glass gloss + travelling sheen */
+/* Apple-style glass gloss directly on the app icon + travelling sheen */
 .fin-logo-wrap::before {
   content: "";
   position: absolute;
   inset: 0;
+  border-radius: inherit;
   background: linear-gradient(
-    142deg,
-    rgba(255, 255, 255, 0.28) 0%,
-    rgba(255, 255, 255, 0.08) 34%,
-    rgba(255, 255, 255, 0) 48%
+    152deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.07) 36%,
+    rgba(255, 255, 255, 0) 49%
   );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
   pointer-events: none;
   z-index: 2;
 }
@@ -2743,8 +2743,13 @@ dialog pre:not([hidden]) ~ a {
     padding: 9px 16px;
     gap: 10px;
   }
-  .fin-logo {
-    width: 76px;
+  .fin-logo-stage,
+  .fin-logo-wrap {
+    width: 80px;
+    height: 80px;
+  }
+  .fin-logo-wrap {
+    border-radius: 18px;
   }
 }
 
