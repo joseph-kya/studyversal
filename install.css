@@ -1,0 +1,12 @@
+dialog form.beta-request { float: none; margin: 24px 0 0; text-align: left; }
+dialog .beta-request:not([hidden]) { display: grid; gap: 16px; }
+dialog .beta-request input, dialog .beta-request button, dialog #installer:not([hidden]) {
+  display: block; box-sizing: border-box; width: 100%; height: auto; margin: 8px 0 0;
+  padding: 14px 16px; font: inherit; border-radius: 12px; background: white; color: #141418;
+  text-align: center; font-weight: 600;
+}
+dialog .beta-request input { background: #222228; color: white; text-align: left; border: 1px solid #525258; font-weight: 400; }
+dialog .beta-request button:disabled { opacity: .6; }
+dialog .beta-request small { color: #bbbcc3; line-height: 1.5; }
+dialog .beta-request small a { margin: 0; }
+dialog .beta-request[hidden], dialog #installer[hidden] { display: none; }

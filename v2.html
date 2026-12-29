@@ -41,7 +41,9 @@
       crossorigin
     />
     <link rel="stylesheet" href="v2.css?v=1eb4b7b457" />
-    <script defer src="v2.js?v=a3780d3162"></script>
+    <link rel="stylesheet" href="install.css">
+    <script defer src="install.js"></script>
+    <script defer src="v2.js?v=beta1"></script>
   </head>
   <body>
     <svg style="display: none" aria-hidden="true">
@@ -473,7 +475,13 @@
         </button>
       </form>
       <h3 id="install-title">Get Studyversal</h3>
-      <p id="availability"></p>
+      <p id="availability" role="status"></p>
+      <form class="beta-request" hidden>
+        <label>Email for your invitation<input required type="email" name="email" maxlength="254" autocomplete="email" /></label>
+        <button type="submit">Request beta access</button>
+        <small>Only for this beta. We delete requests after 90 days. <a href="privacy.html">Privacy</a></small>
+      </form>
+      <a id="installer" hidden>Download disk image</a>
     </dialog>
   </body>
 </html>

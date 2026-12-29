@@ -1,38 +1,3 @@
-// Set this to null when the real download flow goes live.
-const prelaunchRedirect = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
-if (prelaunchRedirect) {
-  document
-    .querySelectorAll('a[href="#download"]')
-    .forEach((link) => {
-      link.href = prelaunchRedirect;
-    });
-}
-
-const dialog = document.querySelector("dialog[aria-labelledby=install-title]");
-document.querySelectorAll("[data-install]").forEach((button) => {
-  button.onclick = () => {
-    if (prelaunchRedirect) return location.assign(prelaunchRedirect);
-    const ios = button.dataset.install === "ios";
-    dialog.querySelector("h3").textContent = ios
-      ? "Studyversal for iOS"
-      : "Studyversal for Mac";
-    dialog.querySelector("#availability").textContent = ios
-      ? "The App Store download isn’t available yet."
-      : "The Mac installer isn’t available yet.";
-    dialog.showModal();
-  };
-});
-dialog.onclick = (event) => {
-  if (event.target !== dialog) return;
-  const { left, right, top, bottom } = dialog.getBoundingClientRect();
-  if (
-    event.clientX < left ||
-    event.clientX > right ||
-    event.clientY < top ||
-    event.clientY > bottom
-  )
-    dialog.close();
-};
 
 const buttons = [...document.querySelectorAll(".tools button")];
 const examples = document.querySelectorAll("article");
@@ -1057,7 +1022,7 @@ function finaleWheelDemo() {
     "Sample physics library built in",
     "Custom slash prompt templates",
     "Per-course exam property dates",
-    "Zero ads, zero tracking",
+    "No ads, optional usage counts",
     "Built for 2 a.m. exam prep",
     "Fast on Apple Silicon",
     "Every tool. One syllabus.",
